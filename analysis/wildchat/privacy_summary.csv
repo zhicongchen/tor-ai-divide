@@ -1,0 +1,3 @@
+language,n_conversations,total_hits,mean_severity,high_severity_pct,mean_composite,mean_breadth
+Chinese,3987,9699,1.8869,0.2355,3.0254,1.4214
+English,20559,25084,2.2149,0.2864,2.9256,1.1608

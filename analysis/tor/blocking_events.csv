@@ -1,0 +1,16 @@
+country_code,country_region,date,actor,mechanism_type
+cn,Mainland China,2023-03-02,Chinese government (Great Firewall),state_block
+cn,Mainland China,2022-11-30,OpenAI,vendor_exclusion
+hk,Hong Kong,2022-11-30,OpenAI,vendor_exclusion
+mo,Macau,2022-11-30,OpenAI,vendor_exclusion
+ru,Russia,2022-11-30,OpenAI,vendor_exclusion
+ir,Iran,2022-11-30,OpenAI,vendor_exclusion
+kp,North Korea,2022-11-30,OpenAI,vendor_exclusion
+cn,Mainland China,2024-07-09,OpenAI,vendor_enforcement
+hk,Hong Kong,2024-07-09,OpenAI,vendor_enforcement
+mo,Macau,2024-07-09,OpenAI,vendor_enforcement
+ru,Russia,2024-07-09,OpenAI,vendor_enforcement
+ir,Iran,2024-07-09,OpenAI,vendor_enforcement
+kp,North Korea,2024-07-09,OpenAI,vendor_enforcement
+it,Italy,2023-03-31,Italian Data Protection Authority (Garante),regulatory_block
+it,Italy,2023-04-28,Italian Data Protection Authority (resolved),regulatory_unblock

@@ -1,0 +1,11 @@
+{
+  "wildchat_raw_records": 836929,
+  "wildchat_matched_records": 826906,
+  "wildchat_country_month_rows": 1097,
+  "tor_country_month_rows": 3173,
+  "analysis_panel_rows": 1097,
+  "countries_in_panel": 127,
+  "month_min": "2023-04-01",
+  "month_max": "2024-04-01",
+  "min_conversations_threshold": 25
+}

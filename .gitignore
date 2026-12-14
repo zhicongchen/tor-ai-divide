@@ -1,0 +1,14 @@
+# Large local data (intermediate outputs too big for git)
+local/
+
+# LaTeX build artifacts
+paper/websci2027/*.aux
+paper/websci2027/*.bbl
+paper/websci2027/*.blg
+paper/websci2027/*.fdb_latexmk
+paper/websci2027/*.fls
+paper/websci2027/*.log
+paper/websci2027/*.out
+
+# Python bytecode
+__pycache__/

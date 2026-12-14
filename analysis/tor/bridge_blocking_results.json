@@ -1,0 +1,276 @@
+{
+  "data_quality": {
+    "wildchat_raw_rows": 837989,
+    "wildchat_matched_rows": 833568,
+    "wildchat_unmatched_rows": 4421,
+    "wildchat_unmatched_top": [
+      ["", "1060"],
+      ["Tanzania", "270"],
+      ["Libya", "171"],
+      ["Papua New Guinea", "154"],
+      ["Haiti", "141"],
+      ["Zimbabwe", "138"],
+      ["El Salvador", "125"],
+      ["Kosovo", "123"],
+      ["Sudan", "116"],
+      ["Mozambique", "115"],
+      ["Zambia", "113"],
+      ["Uganda", "110"],
+      ["French Guiana", "108"],
+      ["Seychelles", "104"],
+      ["Montenegro", "85"],
+      ["Madagascar", "84"],
+      ["Botswana", "71"],
+      ["Laos", "70"],
+      ["Tajikistan", "68"],
+      ["Gabon", "62"],
+      ["Bosnia and Herzegovina", "61"],
+      ["Trinidad and Tobago", "61"],
+      ["Liberia", "60"],
+      ["Curaçao", "53"],
+      ["Paraguay", "51"]
+    ],
+    "wildchat_month_min": "2023-04-01",
+    "wildchat_month_max": "2024-04-01",
+    "wildchat_countries": 112,
+    "wildchat_country_month_rows": 1423,
+    "panel_rows": 3081,
+    "panel_countries": 237,
+    "panel_month_min": "2023-04-01",
+    "panel_month_max": "2024-04-01",
+    "rows_with_freedom_house": 2171,
+    "rows_with_world_bank_population": 1469,
+    "rows_with_world_bank_internet": 1129,
+    "china_state_its_estimable": false,
+    "italy_placebo_preperiod_estimable": false,
+    "vendor_did_estimable": false,
+    "north_korea_wildchat_observed": false,
+    "country_field_note": "WildChat country field is used as provided in the raw corpus and is likely IP-derived; post-block country attribution should be interpreted accordingly."
+  },
+  "analysis_sample": {
+    "rows": 1098,
+    "countries": 102,
+    "month_min": "2023-04-01",
+    "month_max": "2024-04-01"
+  },
+  "coefficients": [
+    {
+      "model": "baseline",
+      "term": "log_bridge_users",
+      "estimate": 0.379764230529561,
+      "std.error": 0.340307124139985,
+      "statistic": 1.11594557853965,
+      "p.value": 0.267093436552843,
+      "conf.low": -0.29531356215359,
+      "conf.high": 1.05484202321271
+    },
+    {
+      "model": "baseline",
+      "term": "repression_z",
+      "estimate": -5.08793219067005,
+      "std.error": 6.03736861307084,
+      "statistic": -0.842740027444195,
+      "p.value": 0.401365143176771,
+      "conf.low": -17.0644474846898,
+      "conf.high": 6.88858310334967
+    },
+    {
+      "model": "baseline",
+      "term": "internet_penetration",
+      "estimate": -0.00365670156470745,
+      "std.error": 0.134995500368524,
+      "statistic": -0.0270875811025184,
+      "p.value": 0.978443329442293,
+      "conf.low": -0.271451460905254,
+      "conf.high": 0.264138057775839
+    },
+    {
+      "model": "baseline",
+      "term": "population_log",
+      "estimate": -9.56120711855788,
+      "std.error": 11.9705857485276,
+      "statistic": -0.798725084921927,
+      "p.value": 0.426324057006194,
+      "conf.low": -33.3076291914505,
+      "conf.high": 14.1852149543348
+    },
+    {
+      "model": "bridge_x_repression",
+      "term": "log_bridge_users",
+      "estimate": 0.37232562113665,
+      "std.error": 0.353827992371407,
+      "statistic": 1.05227859062611,
+      "p.value": 0.295182809082088,
+      "conf.low": -0.329573937044049,
+      "conf.high": 1.07422517931735
+    },
+    {
+      "model": "bridge_x_repression",
+      "term": "repression_z",
+      "estimate": -6.63418800699707,
+      "std.error": 6.61099265514706,
+      "statistic": -1.0035086034821,
+      "p.value": 0.318013694256701,
+      "conf.low": -19.7486190973241,
+      "conf.high": 6.48024308332994
+    },
+    {
+      "model": "bridge_x_repression",
+      "term": "internet_penetration",
+      "estimate": 0.000794229716115636,
+      "std.error": 0.132868889546802,
+      "statistic": 0.00597754462180462,
+      "p.value": 0.995242428678631,
+      "conf.low": -0.262781905806159,
+      "conf.high": 0.26437036523839
+    },
+    {
+      "model": "bridge_x_repression",
+      "term": "population_log",
+      "estimate": -8.8562750037559,
+      "std.error": 11.8401529959346,
+      "statistic": -0.747986534194009,
+      "p.value": 0.456206404501842,
+      "conf.low": -32.343953581529,
+      "conf.high": 14.6314035740172
+    },
+    {
+      "model": "bridge_x_repression",
+      "term": "log_bridge_users:repression_z",
+      "estimate": 0.22129921839456,
+      "std.error": 0.278701290715247,
+      "statistic": 0.794037292854395,
+      "p.value": 0.429035402236973,
+      "conf.low": -0.331569172561018,
+      "conf.high": 0.774167609350139
+    },
+    {
+      "model": "state_block_interaction",
+      "term": "log_bridge_users",
+      "estimate": 0.300096989348601,
+      "std.error": 0.347391065691929,
+      "statistic": 0.863859261178385,
+      "p.value": 0.389712103189048,
+      "conf.low": -0.389033437814265,
+      "conf.high": 0.989227416511468
+    },
+    {
+      "model": "state_block_interaction",
+      "term": "repression_z",
+      "estimate": -6.01217246387522,
+      "std.error": 6.63010364769704,
+      "statistic": -0.906799166852171,
+      "p.value": 0.366671376065475,
+      "conf.low": -19.1645146226209,
+      "conf.high": 7.14016969487046
+    },
+    {
+      "model": "state_block_interaction",
+      "term": "internet_penetration",
+      "estimate": -0.00265178862645706,
+      "std.error": 0.134130900648805,
+      "statistic": -0.019770154480661,
+      "p.value": 0.984265730489023,
+      "conf.low": -0.268731414697849,
+      "conf.high": 0.263427837444935
+    },
+    {
+      "model": "state_block_interaction",
+      "term": "population_log",
+      "estimate": -10.217270022486,
+      "std.error": 11.9421004709901,
+      "statistic": -0.855567246926609,
+      "p.value": 0.394262307815276,
+      "conf.low": -33.9071849671997,
+      "conf.high": 13.4726449222278
+    },
+    {
+      "model": "state_block_interaction",
+      "term": "log_bridge_users:repression_z",
+      "estimate": 0.116571890363089,
+      "std.error": 0.276800613082318,
+      "statistic": 0.421140289629423,
+      "p.value": 0.674547498063157,
+      "conf.low": -0.432526067445424,
+      "conf.high": 0.665669848171602
+    },
+    {
+      "model": "state_block_interaction",
+      "term": "log_bridge_users:chatgpt_state_blocked",
+      "estimate": 1.71873577810312,
+      "std.error": 0.428171903447141,
+      "statistic": 4.01412555159707,
+      "p.value": 0.000114744055818412,
+      "conf.low": 0.869357898640515,
+      "conf.high": 2.56811365756573
+    }
+  ],
+  "subgroup_coefficients": [
+    {
+      "model": "High repression, not state-blocked",
+      "term": "log_bridge_users",
+      "estimate": 0.234085069581453,
+      "std.error": 0.337027562119523,
+      "statistic": 0.694557644215572,
+      "p.value": 0.491249918004454,
+      "conf.low": -0.4465559002869,
+      "conf.high": 0.914726039449806,
+      "subgroup": "High repression, not state-blocked"
+    },
+    {
+      "model": "High repression, not state-blocked",
+      "term": "internet_penetration",
+      "estimate": -0.220449943797868,
+      "std.error": 0.0898675052927865,
+      "statistic": -2.45305511797225,
+      "p.value": 0.0185063420504887,
+      "conf.low": -0.401941052648008,
+      "conf.high": -0.0389588349477289,
+      "subgroup": "High repression, not state-blocked"
+    },
+    {
+      "model": "High repression, not state-blocked",
+      "term": "population_log",
+      "estimate": -22.8320433495316,
+      "std.error": 11.2367572738699,
+      "statistic": -2.03190678529876,
+      "p.value": 0.0486770087955501,
+      "conf.low": -45.5251350390171,
+      "conf.high": -0.1389516600461,
+      "subgroup": "High repression, not state-blocked"
+    },
+    {
+      "model": "Low repression, not state-blocked",
+      "term": "log_bridge_users",
+      "estimate": 0.386416087265045,
+      "std.error": 0.571834750595317,
+      "statistic": 0.675747822011097,
+      "p.value": 0.501886310773317,
+      "conf.low": -0.758235531043432,
+      "conf.high": 1.53106770557352,
+      "subgroup": "Low repression, not state-blocked"
+    },
+    {
+      "model": "Low repression, not state-blocked",
+      "term": "internet_penetration",
+      "estimate": 0.0331741178241102,
+      "std.error": 0.160101053260457,
+      "statistic": 0.207207367775036,
+      "p.value": 0.836573694046398,
+      "conf.low": -0.287302959717414,
+      "conf.high": 0.353651195365635,
+      "subgroup": "Low repression, not state-blocked"
+    },
+    {
+      "model": "Low repression, not state-blocked",
+      "term": "population_log",
+      "estimate": 43.9108259801734,
+      "std.error": 32.1341920305663,
+      "statistic": 1.36648296426451,
+      "p.value": 0.177061739875112,
+      "conf.low": -20.4127480462917,
+      "conf.high": 108.234400006638,
+      "subgroup": "Low repression, not state-blocked"
+    }
+  ]
+}

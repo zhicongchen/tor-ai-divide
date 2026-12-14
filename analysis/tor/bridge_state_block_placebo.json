@@ -1,0 +1,10 @@
+{
+  "n_countries": 102,
+  "cn_estimate": 1.718736,
+  "cn_rank_estimate": 28,
+  "cn_rank_abs_estimate": 50,
+  "cn_rank_t": 23,
+  "p_one_sided_estimate": 0.27451,
+  "p_two_sided_abs_estimate": 0.490196,
+  "p_one_sided_t": 0.22549
+}

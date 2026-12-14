@@ -1,0 +1,41 @@
+language,country,n,mean_composite,mean_severity,pct_high
+Chinese,China,2444,3.7757,2.0475,0.32
+Chinese,Hong Kong,409,1.5159,1.6064,0.0636
+Chinese,United States,403,1.5319,1.598,0.0893
+Chinese,Japan,291,1.5465,1.5292,0.0481
+Chinese,Singapore,141,1.2506,1.4681,0.0355
+Chinese,Germany,76,8.1622,2.7105,0.7763
+Chinese,Taiwan,51,1.268,1.4902,0.0588
+Chinese,United Kingdom,29,1.8621,1.7586,0.1724
+Chinese,South Korea,28,2.6666,2,0.1786
+Chinese,The Netherlands,20,0.9502,1.15,0
+Chinese,Canada,14,2.1429,1.8571,0.0714
+Chinese,Australia,9,1.2591,1.7778,0
+Chinese,Malaysia,7,1.5237,1.8571,0.1429
+Chinese,Macao,7,1.1431,1.1429,0
+Chinese,India,7,1.3333,1.7143,0
+Chinese,Finland,4,1.3335,1.5,0
+Chinese,Thailand,4,1.1665,1.75,0
+Chinese,France,3,2.1113,1.6667,0.3333
+Chinese,Ireland,3,1.111,1.6667,0
+Chinese,Ukraine,3,1.333,2,0
+English,United States,6458,2.5242,2.0502,0.1881
+English,Russia,1461,3.441,2.4216,0.4545
+English,United Kingdom,1086,2.8999,2.233,0.2606
+English,India,870,3.354,2.3138,0.3563
+English,Hong Kong,652,3.0276,2.3098,0.3206
+English,Australia,549,2.9302,2.1311,0.2204
+English,Canada,544,3.1961,2.3015,0.3658
+English,Germany,536,2.903,2.2071,0.2556
+English,China,515,3.3987,2.4136,0.4485
+English,Morocco,503,4.5242,2.7237,0.7356
+English,Iran,475,2.7109,2.1179,0.1832
+English,Egypt,456,3.4327,2.3289,0.3904
+English,Romania,374,2.3565,2.1471,0.1497
+English,France,370,3.0036,2.2703,0.2919
+English,Philippines,302,3.213,2.3477,0.4139
+English,Italy,288,2.3911,2.1354,0.1806
+English,The Netherlands,286,2.9953,2.2867,0.3357
+English,Saudi Arabia,266,2.7669,2.2594,0.3045
+English,Singapore,237,3.0787,2.2827,0.3038
+English,Türkiye,197,2.6024,2.1929,0.2234

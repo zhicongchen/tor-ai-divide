@@ -1,0 +1,672 @@
+---
+title: "From Anonymity to AI?"
+subtitle: "Tor Usage and Conversational AI Activity Under Political Repression"
+author: ""
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  beamer_presentation:
+    theme: "Singapore"
+    slide_level: 2
+    keep_tex: false
+fontsize: 10pt
+classoption:
+  - aspectratio=169
+header-includes:
+  - \usepackage[english]{babel}
+  - \usepackage{graphicx}
+  - \usepackage{booktabs}
+  - \usepackage{array}
+  - \usepackage{url}
+  - \setbeamertemplate{navigation symbols}{}
+  - \setbeamertemplate{footline}[frame number]
+  - \setbeamertemplate{items}[circle]
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE,
+  fig.align = "center",
+  out.width = "\\linewidth"
+)
+fig_dir <- "figures"
+```
+
+## Research Question
+
+### Central question
+Does an existing anonymity-network environment help explain observed AI-assistant activity, especially under political repression?
+
+- **Outcome:** country-month WildChat conversation volume
+- **Predictor:** country-month Tor relay-user activity
+- **Condition:** political repression
+
+\vspace{0.25cm}
+
+The analysis examines relationships between communication environments. It does **not** test whether the same individuals use Tor and WildChat.
+
+## Two Differently Governed Infrastructures
+
+:::: {.columns}
+::: {.column width="47%"}
+### Tor
+
+- Decentralized anonymity infrastructure
+- Alters visibility and routing
+- Supports privacy and circumvention
+- Becomes salient under surveillance, censorship, and risk
+:::
+::: {.column width="47%"}
+### Conversational AI
+
+- Hosted, commercially governed platform
+- Supports search, production, coding, and translation
+- Participation occurs within platform rules
+- WildChat records activity in one AI environment
+:::
+::::
+
+\vspace{0.2cm}
+
+These systems are not interchangeable indicators of a single national “digital modernity.”
+
+## Why Governance May Condition the Relationship
+
+Political control raises the costs of visible communication through monitoring, filtering, intimidation, and uncertainty.
+
+:::: {.columns}
+::: {.column width="30%"}
+### Visibility
+
+Who can observe communication and identify participants?
+:::
+::: {.column width="30%"}
+### Access
+
+Which information and communication services remain reachable?
+:::
+::: {.column width="30%"}
+### Risk
+
+What social or political costs follow from participation?
+:::
+::::
+
+\vspace{0.2cm}
+
+Where these constraints are stronger, prior anonymity-infrastructure activity may be more relevant to later platform-centered communication activity.
+
+## Competing Expectations
+
+:::: {.columns}
+::: {.column width="47%"}
+### Unified digital modernity
+
+- Both technologies reflect general digital capacity.
+- Tor should predict WildChat activity consistently.
+- The relationship should not depend strongly on governance.
+:::
+::: {.column width="47%"}
+### Governance-conditioned infrastructure
+
+- The technologies serve different communicative functions.
+- Tor becomes more consequential under constraint.
+- The relationship should be stronger in more repressive settings and may appear with prior Tor activity.
+:::
+::::
+
+\begin{alertblock}{Empirical status}
+These are associational expectations, not identified causal mechanisms.
+\end{alertblock}
+
+## Data Sources
+
+:::: {.columns}
+::: {.column width="31%"}
+### Tor Metrics
+
+- Country-level relay-user estimates
+- Monthly average users
+- Usage without user motivations
+:::
+::: {.column width="31%"}
+### WildChat
+
+- AI-assistant conversations
+- Timestamps and country labels
+- Platform-specific activity trace
+:::
+::: {.column width="31%"}
+### Freedom House
+
+- Country-year freedom scores
+- Repression = $100-$ freedom total
+- Standardized for interactions
+:::
+::::
+
+## Panel and Analytical Scope
+
+\begin{center}
+\Large \textbf{1,097 country-month observations}\\[0.2cm]
+\Large \textbf{127 countries $\times$ 13 months}\\[0.2cm]
+\Large \textbf{April 2023--April 2024}
+\end{center}
+
+\vspace{0.3cm}
+
+- Main panel retains cells with at least 25 WildChat conversations.
+- Baseline complete-case model: $N=1{,}083$.
+- Repression interaction: $N=1{,}042$.
+- Lagged repression interaction: $N=923$.
+
+\begin{alertblock}{Design concern}
+The activity threshold conditions inclusion on the outcome and must be replaced by an outcome-independent sampling frame.
+\end{alertblock}
+
+## Measures and Model Roles
+
+:::: {.columns}
+::: {.column width="48%"}
+### Main analysis
+
+- **Outcome:** log WildChat conversations
+- **Predictor:** log Tor users
+- **Moderator:** standardized repression
+- Country and month fixed effects
+- Standard errors clustered by country
+:::
+::: {.column width="48%"}
+### Secondary evidence
+
+- Reverse WildChat-to-Tor models
+- Tor/privacy and drug-market topic shares
+- Stricter activity threshold
+- Freedom-status categories
+:::
+::::
+
+WildChat-derived topic shares, language shares, and mean turns are not main controls when WildChat volume is the outcome.
+
+## Empirical Strategy
+
+The conditional model is:
+
+$$
+\log(\text{WildChat}_{ct}) = \alpha_c + \gamma_t
++ \beta_1\log(\text{TorUsers}_{ct}) + \beta_2\text{Repression}_{cy}
++ \beta_3\big[\log(\text{TorUsers}_{ct})\times\text{Repression}_{cy}\big]
++ \varepsilon_{ct}
+$$
+
+- Estimate contemporaneous and one-month lagged Tor specifications.
+- Country fixed effects absorb stable cross-national differences.
+- Month fixed effects absorb common monthly shocks.
+
+\begin{block}{Interpretation}
+$\beta_3$ tests whether the Tor--WildChat slope differs across governance contexts; it is not a causal effect of repression.
+\end{block}
+
+## Descriptive Patterns
+
+:::: {.columns align=center}
+::: {.column width="68%"}
+```{r global-trends}
+knitr::include_graphics(file.path(fig_dir, "global_monthly_trends.png"))
+```
+:::
+::: {.column width="29%"}
+- Mean country-month: 48,621 Tor users
+- Mean country-month: 742 WildChat conversations
+- The series establish the temporal setting.
+- Descriptive co-movement cannot identify the conditional relationship.
+:::
+::::
+
+## What Do the Topic Shares Mean?
+
+For each country-month, a topic share is the proportion of WildChat conversations whose **user messages** contain at least one dictionary term.
+
+:::: {.columns}
+::: {.column width="31%"}
+### Tor-related
+
+Tor, Tor Browser, Tails, PGP, onion routing, and related anonymity terms.
+:::
+::: {.column width="31%"}
+### Digital rights
+
+Surveillance, censorship, privacy, private browsing, internet freedom, and digital rights.
+:::
+::: {.column width="31%"}
+### Drug markets
+
+Dark web, Silk Road, darknet markets, escrow, vendor ratings, drug names, and purchasing terms.
+:::
+::::
+
+\begin{alertblock}{Exploratory measures}
+Categories can overlap, and a match indicates discussion—not behavior or motivation. In the current analysis, the Tor and digital-rights series map to the same legacy privacy-share variable, so they are not distinct measures and should not be interpreted independently.
+\end{alertblock}
+
+## Contemporaneous Evidence Is Inconclusive
+
+:::: {.columns}
+::: {.column width="48%"}
+### Baseline Tor slope
+
+- $b=-0.051$
+- 95\% CI $[-0.296, 0.193]$
+- $N=1{,}083$
+:::
+::: {.column width="48%"}
+### Conditional model
+
+- Tor slope: $b=-0.030$, 95\% CI $[-0.285, 0.224]$
+- Tor $\times$ repression: $b=0.164$, 95\% CI $[-0.037, 0.365]$
+- $N=1{,}042$
+:::
+::::
+
+\begin{block}{Interpretation}
+There is no clear contemporaneous Tor--WildChat association. The positive interaction is suggestive but statistically imprecise.
+\end{block}
+
+## Main Pattern: Lagged Tor × Repression
+
+:::: {.columns align=center}
+::: {.column width="57%"}
+```{r model-coefficients}
+knitr::include_graphics(file.path(fig_dir, "model_coefficients.png"))
+```
+:::
+::: {.column width="40%"}
+### Full lagged model
+
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lr}
+\toprule
+ & \multicolumn{1}{c}{Outcome: Logged WildChat conversations} \\
+\cmidrule(lr){2-2}
+Predictor & Lagged model: $b$ [95\% CI] \\
+\midrule
+Lagged log Tor users & 0.030 \\
+ & [-0.158, 0.218] \\
+Repression (standardized) & -2.041 \\
+ & [-5.118, 1.036] \\
+Lagged Tor $\times$ repression & 0.319*** \\
+ & [0.151, 0.487] \\
+$N$ & 923 \\
+$R^2$ & 0.880 \\
+Country fixed effects & Yes \\
+Month fixed effects & Yes \\
+\bottomrule
+\end{tabular}
+}
+
+\tiny\textit{Note.} Country-clustered standard errors. $***p<.001$.
+:::
+::::
+
+Only the lagged continuous-repression interaction is statistically clear.
+
+## Main Model Sequence
+
+\textbf{Table 1}\par
+\textit{Fixed-Effects Models Predicting Logged WildChat Conversations}
+
+\begin{table}
+\centering
+\scriptsize
+\begin{tabular}{lccc}
+\toprule
+ & \multicolumn{3}{c}{Outcome: Logged WildChat conversations} \\
+\cmidrule(lr){2-4}
+Predictor & Baseline Tor & Tor $\times$ repression & Lagged Tor $\times$ repression \\
+\midrule
+Log Tor users & -0.051 & -0.030 & -- \\
+ & [-0.296, 0.193] & [-0.285, 0.224] & -- \\
+Repression (standardized) & -- & -0.831 & -2.041 \\
+ & -- & [-4.012, 2.350] & [-5.118, 1.036] \\
+Tor users $\times$ repression & -- & 0.164 & -- \\
+ & -- & [-0.037, 0.365] & -- \\
+Lagged log Tor users & -- & -- & 0.030 \\
+ & -- & -- & [-0.158, 0.218] \\
+Lagged Tor $\times$ repression & -- & -- & 0.319*** \\
+ & -- & -- & [0.151, 0.487] \\
+$N$ & 1,083 & 1,042 & 923 \\
+$R^2$ & 0.873 & 0.874 & 0.880 \\
+Country fixed effects & Yes & Yes & Yes \\
+Month fixed effects & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\tiny\textit{Note.} Entries are unstandardized coefficients with 95\% confidence intervals in brackets. Standard errors are clustered by country. $***p<.001$.
+
+## How Far Can We Interpret This Pattern?
+
+:::: {.columns}
+::: {.column width="47%"}
+### What the evidence supports
+
+- A governance-contingent lagged association
+- A relationship between country-month communication environments
+- A pattern worth systematic timing and mechanism tests
+:::
+::: {.column width="47%"}
+### What it does not establish
+
+- That the same people use both tools
+- Causality or a behavioral mechanism
+- Temporal asymmetry from one lag alone
+- Governance-conditioned complementarity as a settled conclusion
+:::
+::::
+
+The lagged and contemporaneous estimates also use different samples, limiting direct comparison.
+
+## Reverse Direction: Secondary Null Evidence
+
+\textbf{Table 2}\par
+\textit{Fixed-Effects Models Predicting Logged Tor Users}
+
+\begin{table}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{lccc}
+\toprule
+ & \multicolumn{3}{c}{Outcome: Logged Tor users} \\
+\cmidrule(lr){2-4}
+Predictor & Baseline & Controlled & Lagged WildChat \\
+\midrule
+Log WildChat conversations & -0.008 & -0.008 & -- \\
+ & [-0.047, 0.032] & [-0.052, 0.035] & -- \\
+Lagged log WildChat conversations & -- & -- & 0.003 \\
+ & -- & -- & [-0.035, 0.040] \\
+Mean turns & -- & 0.002 & 0.003 \\
+ & -- & [-0.017, 0.022] & [-0.017, 0.023] \\
+English share & -- & -0.055 & -0.060 \\
+ & -- & [-0.218, 0.107] & [-0.217, 0.097] \\
+Chinese share & -- & Omitted & Omitted \\
+Mental-health share & -- & 0.198 & 0.109 \\
+ & -- & [-0.394, 0.791] & [-0.466, 0.683] \\
+Substance-use share & -- & 0.090 & 0.086 \\
+ & -- & [-0.075, 0.255] & [-0.068, 0.240] \\
+$N$ & 1,083 & 1,083 & 960 \\
+$R^2$ & 0.984 & 0.984 & 0.985 \\
+Country fixed effects & Yes & Yes & Yes \\
+Month fixed effects & Yes & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\end{table}
+
+\tiny\textit{Note.} Entries are unstandardized coefficients with 95\% confidence intervals in brackets. Standard errors are clustered by country. Chinese share was removed because of collinearity. The reverse-direction null does not establish causality or asymmetry.
+
+## Contribution to Communication Research
+
+1. **Moves beyond adoption:** treats observed AI conversations as platform-centered communication activity, not national AI penetration.
+2. **Differentiates infrastructures:** anonymity networks and hosted AI platforms organize visibility, access, and participation differently.
+3. **Centers governance:** political constraint may condition how communication infrastructures relate.
+4. **Narrows the evidence:** identifies a suggestive lagged interaction that requires stronger tests before supporting a portable infrastructure theory.
+
+\vspace{0.2cm}
+
+The contribution is potentially broader than Tor and WildChat, but only if the conditional pattern survives design and measurement checks.
+
+## Limitations
+
+:::: {.columns}
+::: {.column width="47%"}
+### Measurement
+
+- WildChat is not representative of national AI use.
+- Country labels and temporal corpus coverage require validation.
+- VPN or Tor routing may affect observed geography.
+- Relay counts may omit bridge use where Tor is censored.
+:::
+::: {.column width="47%"}
+### Design and inference
+
+- Sample selection depends on WildChat volume.
+- Row-based lags may not equal prior calendar months.
+- Lagged and contemporaneous samples differ.
+- Annual repression scores vary little within a 13-month panel.
+:::
+::::
+
+All estimates remain associational and may reflect unobserved country-month shocks.
+
+## Required Next Tests
+
+1. Build an outcome-independent, complete country-month panel and distinguish zero, missing, and unobservable cells.
+2. Construct calendar-verified lags and compare contemporaneous, lagged, and lead estimates on the same sample.
+3. Report marginal Tor slopes and predicted WildChat activity at meaningful repression levels.
+4. Add placebo timing, distributed lags, leave-one-country-out diagnostics, and stronger cluster-robust inference.
+5. Audit WildChat coverage/geolocation and Tor relay-versus-bridge measurement.
+
+\vspace{0.2cm}
+
+The theory should be strengthened only after identifying which empirical pattern survives these tests.
+
+## Takeaway
+
+\begin{block}{Current evidence}
+Contemporaneous Tor usage does not clearly predict WildChat activity, but prior Tor usage is more positively associated with later WildChat activity in more repressive environments.
+\end{block}
+
+- The reverse WildChat-to-Tor relationship remains null.
+- The pattern is consistent with a governance-conditioned infrastructure account.
+- One statistically clear lagged interaction is suggestive—not proof of mechanism, causality, or temporal asymmetry.
+
+\vspace{0.2cm}
+
+\centering\Large Communication infrastructures may intersect under constraint.
+
+## Questions for Discussion
+
+1. Does the infrastructure framing travel beyond Tor and WildChat?
+2. Which mechanism—visibility, access, risk, or platform control—should generate the clearest observable implication?
+3. What timing pattern would distinguish a governance-conditioned relationship from persistence or common shocks?
+4. How should an outcome-independent WildChat sampling frame be defined?
+5. Is the lagged interaction strong enough to motivate a broader study, or should the claim remain narrowly descriptive?
+
+\appendix
+
+## Appendix: Topic and Reverse-Direction Models
+
+\textbf{Table A1a}\par
+\textit{Tor/Privacy and Drug-Market Models Predicting Logged Tor Users}
+
+\scriptsize
+\begin{table}
+\centering
+\renewcommand{\arraystretch}{0.85}
+\begin{tabular}{lcc}
+\toprule
+ & \multicolumn{2}{c}{Outcome: Logged Tor users} \\
+\cmidrule(lr){2-3}
+Predictor & AI + Tor/privacy & AI + drug markets \\
+\midrule
+Log WildChat conversations & -0.009 & -0.008 \\
+ & [-0.052, 0.034] & [-0.052, 0.035] \\
+Tor/privacy share & 0.227 & -- \\
+ & [-0.162, 0.617] & -- \\
+Drug-markets share & -- & 0.173 \\
+ & -- & [-1.029, 1.375] \\
+Mean turns & 0.002 & 0.002 \\
+ & [-0.018, 0.022] & [-0.018, 0.022] \\
+English share & -0.055 & -0.056 \\
+ & [-0.218, 0.107] & [-0.220, 0.108] \\
+Chinese share & Omitted & Omitted \\
+Mental-health share & 0.184 & 0.194 \\
+ & [-0.391, 0.759] & [-0.411, 0.799] \\
+Substance-use share & 0.062 & 0.089 \\
+ & [-0.083, 0.207] & [-0.075, 0.253] \\
+$N$ & 1,083 & 1,083 \\
+$R^2$ & 0.985 & 0.985 \\
+Country fixed effects & Yes & Yes \\
+Month fixed effects & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\end{table}
+
+\tiny\textit{Note.} Entries are unstandardized coefficients with 95\% confidence intervals in brackets. Standard errors are clustered by country. Chinese share was removed because of collinearity.
+
+## Appendix: Joint Topic Model
+
+\textbf{Table A1b}\par
+\textit{Joint Topic Model Predicting Logged Tor Users}
+
+\scriptsize
+\begin{table}
+\centering
+\renewcommand{\arraystretch}{0.75}
+\begin{tabular}{lc}
+\toprule
+ & \multicolumn{1}{c}{Outcome: Logged Tor users} \\
+\cmidrule(lr){2-2}
+Predictor & AI + all topics model \\
+\midrule
+Log WildChat conversations & -0.009 \\
+ & [-0.052, 0.035] \\
+Tor/privacy share & 0.225 \\
+ & [-0.198, 0.648] \\
+Drug-markets share & 0.059 \\
+ & [-1.254, 1.372] \\
+Mean turns & 0.002 \\
+ & [-0.018, 0.022] \\
+English share & -0.056 \\
+ & [-0.220, 0.109] \\
+Chinese share & Omitted \\
+Mental-health share & 0.182 \\
+ & [-0.406, 0.771] \\
+Substance-use share & 0.062 \\
+ & [-0.083, 0.207] \\
+$N$ & 1,083 \\
+$R^2$ & 0.985 \\
+Country fixed effects & Yes \\
+Month fixed effects & Yes \\
+\bottomrule
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\end{table}
+
+\tiny\textit{Note.} Entries are unstandardized coefficients with 95\% confidence intervals in brackets. Standard errors are clustered by country. Chinese share was removed because of collinearity. Topic models are secondary evidence.
+
+## Appendix: Reverse-Direction Sensitivity
+
+\textbf{Table A2}\par
+\textit{Full Lagged and Threshold-Sensitivity Models Predicting Logged Tor Users}
+
+\begin{table}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.9}
+\begin{tabular}{lcc}
+\toprule
+ & \multicolumn{2}{c}{Outcome: Logged Tor users} \\
+\cmidrule(lr){2-3}
+Predictor & Lagged AI & Stricter threshold \\
+\midrule
+Lagged log WildChat conversations & 0.003 & -- \\
+95\% CI & [-0.035, 0.040] & -- \\
+WildChat conversations (thousands) & -- & 0.016 \\
+95\% CI & -- & [-0.029, 0.060] \\
+Mean turns & 0.003 & 0.005 \\
+95\% CI & [-0.017, 0.023] & [-0.021, 0.032] \\
+English share & -0.060 & -0.066 \\
+95\% CI & [-0.217, 0.097] & [-0.245, 0.112] \\
+Chinese share & Omitted & Omitted \\
+Mental-health share & 0.109 & 0.247 \\
+95\% CI & [-0.466, 0.683] & [-0.458, 0.952] \\
+Substance-use share & 0.086 & 0.111 \\
+95\% CI & [-0.068, 0.240] & [-0.088, 0.310] \\
+$N$ & 960 & 884 \\
+$R^2$ & 0.985 & 0.981 \\
+Country fixed effects & Yes & Yes \\
+Month fixed effects & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\end{table}
+
+\tiny\textit{Note.} Entries are unstandardized coefficients with 95\% confidence intervals in brackets. Standard errors are clustered by country. Chinese share was removed because of collinearity.
+
+## Appendix: Freedom-Status Robustness
+
+\textbf{Table A3a}\par
+\textit{Freedom-Status Model Predicting Logged WildChat Conversations}
+
+\begin{table}
+\centering
+\footnotesize
+\begin{tabular}{lc}
+\toprule
+ & \multicolumn{1}{c}{Outcome: Logged WildChat conversations} \\
+\cmidrule(lr){2-2}
+Predictor & Freedom-status model \\
+\midrule
+Log Tor users & -0.059 \\
+ & [-0.391, 0.273] \\
+Partly Free & 4.560 \\
+ & [-0.790, 9.911] \\
+Not Free & Omitted \\
+Tor $\times$ Partly Free & -0.165 \\
+ & [-0.645, 0.314] \\
+Tor $\times$ Not Free & 0.272 \\
+ & [-0.263, 0.808] \\
+Country fixed effects & Yes \\
+Month fixed effects & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\scriptsize\textit{Note.} Entries are unstandardized coefficients with 95\% confidence intervals in brackets. Standard errors are clustered by country. Free is the reference category; the Not Free main effect was removed because of collinearity.
+
+## Appendix: Freedom-Status Reverse Direction
+
+\textbf{Table A3b}\par
+\textit{Freedom-Status Model Predicting Logged Tor Users}
+
+\begin{table}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.72}
+\begin{tabular}{lc}
+\toprule
+ & \multicolumn{1}{c}{Outcome: Logged Tor users} \\
+\cmidrule(lr){2-2}
+Predictor & Freedom-status model \\
+\midrule
+Log WildChat conversations & -0.010 \\
+ & [-0.063, 0.042] \\
+Partly Free & 0.427 \\
+ & [-0.230, 1.084] \\
+Not Free & Omitted \\
+WildChat $\times$ Partly Free & -0.046 \\
+ & [-0.184, 0.092] \\
+WildChat $\times$ Not Free & 0.059 \\
+ & [-0.023, 0.140] \\
+Mean turns & 0.004 \\
+ & [-0.015, 0.023] \\
+English share & -0.028 \\
+ & [-0.177, 0.121] \\
+Chinese share & Omitted \\
+Mental-health share & 0.210 \\
+ & [-0.437, 0.858] \\
+Substance-use share & 0.099 \\
+ & [-0.063, 0.261] \\
+Country fixed effects & Yes \\
+Month fixed effects & Yes \\
+\bottomrule
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\end{table}
+
+\tiny\textit{Note.} Unstandardized coefficients with 95\% CIs in brackets; country-clustered standard errors. Free is the reference category. Omitted terms are collinear; interactions are imprecise.

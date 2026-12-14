@@ -1,0 +1,87 @@
+{
+  "aei_release": "2026-06-26",
+  "aei_months": [
+    "2026-04-01",
+    "2026-05-01"
+  ],
+  "aei_countries_published_any_month": 121,
+  "aei_countries_published_by_month": {
+    "2026-04-01": 114,
+    "2026-05-01": 121
+  },
+  "aei_iso3_unmapped": [],
+  "cross_section_rows": 199,
+  "rows_with_bridge_users_positive": 198,
+  "rows_with_freedom_house": 183,
+  "rows_with_population": 197,
+  "rows_with_internet": 193,
+  "freedom_house_edition": 2025,
+  "claude_unsupported_countries": [
+    "Afghanistan",
+    "Belarus",
+    "China",
+    "Cuba",
+    "Hong Kong",
+    "Iran",
+    "Macau",
+    "Myanmar",
+    "North Korea",
+    "Russia",
+    "Syria",
+    "Venezuela",
+    "Yemen"
+  ],
+  "claude_unsupported_published_in_aei": [],
+  "claude_unsupported_observed_in_wildchat": [
+    {
+      "country_code": "af",
+      "wildchat_conversations": 449.0
+    },
+    {
+      "country_code": "by",
+      "wildchat_conversations": 4637.0
+    },
+    {
+      "country_code": "cn",
+      "wildchat_conversations": 100606.0
+    },
+    {
+      "country_code": "cu",
+      "wildchat_conversations": 950.0
+    },
+    {
+      "country_code": "hk",
+      "wildchat_conversations": 46802.0
+    },
+    {
+      "country_code": "ir",
+      "wildchat_conversations": 7077.0
+    },
+    {
+      "country_code": "mm",
+      "wildchat_conversations": 158.0
+    },
+    {
+      "country_code": "mo",
+      "wildchat_conversations": 1198.0
+    },
+    {
+      "country_code": "ru",
+      "wildchat_conversations": 113415.0
+    },
+    {
+      "country_code": "sy",
+      "wildchat_conversations": 939.0
+    },
+    {
+      "country_code": "ve",
+      "wildchat_conversations": 2358.0
+    },
+    {
+      "country_code": "ye",
+      "wildchat_conversations": 937.0
+    }
+  ],
+  "supported_policy_source": "https://www.anthropic.com/supported-countries (accessed 2026-12-05; effective Nov 12, 2026)",
+  "note": "AEI publishes a country only if it meets Anthropic's aggregation thresholds and geography sample floor; a missing country means not published, not necessarily zero usage. AEI geography is assigned by Anthropic and, like WildChat, is likely network-location based."
+}

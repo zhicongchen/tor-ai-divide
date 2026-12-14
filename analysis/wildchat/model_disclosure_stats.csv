@@ -1,0 +1,5 @@
+language,model_family,n,mean_composite,mean_severity,mean_breadth,pct_high
+Chinese,gpt-4,1177,6.3512,2.435,2.1538,0.6126
+Chinese,gpt-3.5,2810,1.6324,1.6573,1.1146,0.0776
+English,gpt-4,6797,3.2721,2.2995,1.2036,0.3479
+English,gpt-3.5,13762,2.7545,2.1731,1.1397,0.256

@@ -1,0 +1,13 @@
+{
+  "rows_total": 1097,
+  "rows_with_freedom": 1054,
+  "freedom_row_coverage": 0.960802187784868,
+  "rows_complete": 0,
+  "row_coverage": 0,
+  "countries_total": 127,
+  "countries_with_freedom": 121,
+  "freedom_country_coverage": 0.952755905511811,
+  "countries_complete": 0,
+  "country_coverage": 0,
+  "public_covariates_ok": false
+}

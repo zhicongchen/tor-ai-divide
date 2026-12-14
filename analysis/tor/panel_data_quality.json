@@ -1,0 +1,123 @@
+{
+  "wildchat_raw_rows": 837989,
+  "wildchat_matched_rows": 833568,
+  "wildchat_unmatched_rows": 4421,
+  "wildchat_unmatched_top": [
+    [
+      "",
+      1060
+    ],
+    [
+      "Tanzania",
+      270
+    ],
+    [
+      "Libya",
+      171
+    ],
+    [
+      "Papua New Guinea",
+      154
+    ],
+    [
+      "Haiti",
+      141
+    ],
+    [
+      "Zimbabwe",
+      138
+    ],
+    [
+      "El Salvador",
+      125
+    ],
+    [
+      "Kosovo",
+      123
+    ],
+    [
+      "Sudan",
+      116
+    ],
+    [
+      "Mozambique",
+      115
+    ],
+    [
+      "Zambia",
+      113
+    ],
+    [
+      "Uganda",
+      110
+    ],
+    [
+      "French Guiana",
+      108
+    ],
+    [
+      "Seychelles",
+      104
+    ],
+    [
+      "Montenegro",
+      85
+    ],
+    [
+      "Madagascar",
+      84
+    ],
+    [
+      "Botswana",
+      71
+    ],
+    [
+      "Laos",
+      70
+    ],
+    [
+      "Tajikistan",
+      68
+    ],
+    [
+      "Gabon",
+      62
+    ],
+    [
+      "Bosnia and Herzegovina",
+      61
+    ],
+    [
+      "Trinidad and Tobago",
+      61
+    ],
+    [
+      "Liberia",
+      60
+    ],
+    [
+      "Cura\u00e7ao",
+      53
+    ],
+    [
+      "Paraguay",
+      51
+    ]
+  ],
+  "wildchat_month_min": "2023-04-01",
+  "wildchat_month_max": "2024-04-01",
+  "wildchat_countries": 112,
+  "wildchat_country_month_rows": 1423,
+  "panel_rows": 3081,
+  "panel_countries": 237,
+  "panel_month_min": "2023-04-01",
+  "panel_month_max": "2024-04-01",
+  "rows_with_freedom_house": 2171,
+  "rows_with_world_bank_population": 1469,
+  "rows_with_world_bank_internet": 1129,
+  "china_state_its_estimable": false,
+  "italy_placebo_preperiod_estimable": false,
+  "vendor_did_estimable": false,
+  "north_korea_wildchat_observed": false,
+  "country_field_note": "WildChat country field is used as provided in the raw corpus and is likely IP-derived; post-block country attribution should be interpreted accordingly."
+}

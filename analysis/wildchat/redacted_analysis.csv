@@ -1,0 +1,5 @@
+language,redacted,n,mean_composite,mean_severity,pct_high
+English,FALSE,19438,2.8579,2.2058,0.2798
+English,TRUE,1121,4.1005,2.3729,0.4014
+Chinese,FALSE,3874,2.99,1.8779,0.2303
+Chinese,TRUE,113,4.2389,2.1947,0.4159

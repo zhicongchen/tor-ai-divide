@@ -1,0 +1,284 @@
+---
+title: |
+  Technical Sophistication, AI Adoption, and Tor Usage: 
+  Country-Month Evidence from WildChat
+
+# author: |
+#   Zhicong Chen\
+#   Department of Communications and New Media\
+#   National University of Singapore
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+fontsize: 12pt
+
+output:
+  pdf_document:
+    latex_engine: pdflatex
+  # word_document:
+  #   reference_docx: default
+# documentclass: apa7
+# classoption:
+#   - man
+#   - floatsintext
+
+header-includes:
+  - \usepackage{newtxtext,newtxmath}
+  - \usepackage{longtable}
+  - \usepackage{booktabs}
+  - \usepackage{array}
+---
+
+# Abstract
+
+This article examines whether countries that adopt AI tools more intensively also show higher Tor usage. The motivating idea is straightforward: Tor users are often described as technically sophisticated, privacy-aware, or unusually early in the adoption of digital tools, so countries with stronger early uptake of generative AI may also be countries in which Tor use is more common. I test this possibility with a country-month panel that combines Tor Metrics relay-user counts with WildChat, a large corpus of AI-assistant conversations. In the empirical design, WildChat conversation volume serves as a proxy for country-month AI adoption intensity, while the content mix of conversations is used as a secondary set of compositional measures. The analysis covers 1,097 country-month observations across 127 countries from April 2023 to April 2024 and estimates country and month fixed-effects models with country-clustered standard errors. The core result is a null finding: WildChat volume is not positively associated with Tor usage in the baseline, controlled, or topic-adjusted specifications. Topic-composition variables add nuance but do not change that conclusion. In particular, Tor-related conversation share is directionally negative and closer to statistical threshold than the other topic-mix measures. The study therefore contributes a new cross-country test of whether AI adoption and Tor usage travel together and shows that, in this dataset, a simple early-adopter or technical-sophistication story receives little empirical support.
+
+**Keywords**: Tor, AI adoption, WildChat, technical sophistication, early adopters, country-month panel
+
+\newpage
+
+# Introduction
+
+The rapid diffusion of generative AI has renewed attention to the social groups and national environments that adopt novel digital tools early. One plausible expectation is that early uptake of AI will be strongest among technically sophisticated users and in countries where digitally intensive experimentation is already common. Tor use may be part of that broader ecology. Tor is a specialized privacy-enhancing technology whose adoption typically requires some level of digital awareness, motivation, or technical familiarity. If Tor users are disproportionately technically sophisticated, then countries with stronger early uptake of AI tools may also be countries with more active Tor usage.
+
+This article tests that proposition at the country-month level. I use WildChat as a cross-national trace of AI uptake and combine it with Tor Metrics country-level relay-user counts. The basic intuition is that countries generating more WildChat activity in a given month are likely to have more active engagement with AI systems in that same period. That does not make WildChat a perfect measure of national AI adoption. It is a platform-specific behavioral trace. But it does provide a comparable country-month signal of AI use intensity across a shared conversational environment.
+
+The paper makes two moves. First, it treats WildChat conversation volume as a proxy for AI adoption intensity. Second, it examines whether the *composition* of WildChat activity matters once volume is taken into account. Topic shares related to Tor, digital rights, and drug markets are retained as secondary compositional measures, while broader sensitive-discussion domains such as mental health and substance use are used as controls. This allows the analysis to distinguish a general AI-adoption hypothesis from more specific topic-environment explanations.
+
+The empirical question is therefore not whether WildChat reproduces prior search-based theories of Tor adoption, but whether AI uptake and Tor usage move together across countries and months. The underlying story is a technical-sophistication hypothesis: countries with more technologically adventurous or digitally intensive user populations may be early adopters of both generative AI and privacy-enhancing tools. If so, WildChat volume should be positively associated with Tor usage, and this relationship may be partially conditioned by the kinds of issues discussed on the AI platform.
+
+As the results show, the answer is more cautious than that hypothesis implies. Across the core fixed-effects models, WildChat volume is not positively associated with Tor usage. Topic-composition measures provide some additional texture, but they do not convert that null into evidence for a broad shared early-adopter environment. The article therefore contributes a negative but informative result: a simple country-level AI-adoption story is not enough to explain Tor usage in this setting.
+
+# Literature Review
+
+## Tor Usage and Technical Sophistication
+
+Tor is often discussed as a technology that requires more effort, motivation, and digital knowledge than mainstream browsing tools. Research on Tor has linked its use to privacy protection, censorship circumvention, and hidden online markets (Dingledine et al., 2004; Jardine, 2018a, 2018b; Jardine et al., 2020). These are contexts in which users may need to navigate technical tradeoffs, seek out specialized tools, and tolerate additional friction. For that reason, Tor usage is a plausible marker of digitally sophisticated or unusually motivated subpopulations, even if its underlying motivations differ across countries.
+
+This does not mean that all Tor use reflects the same kind of sophistication. In some settings, Tor use may be driven by political need, in others by privacy concerns, and in others by hidden-service or illicit-market interests. But across these cases, Tor remains a relatively specialized technology. That makes it reasonable to ask whether national environments with stronger uptake of other frontier digital tools also show higher Tor usage.
+
+## AI Adoption as an Early-Adopter Environment
+
+The diffusion of innovations literature has long emphasized that early adopters differ from later adopters in resources, experience, curiosity, and willingness to experiment with emerging technologies (Rogers, 2003). Generative AI may fit this logic especially well. Early use of AI assistants often involves exploratory problem solving, technical experimentation, and low-friction comfort with digital tools. At the country level, higher engagement with AI systems may therefore indicate a broader environment of digital experimentation and technical familiarity.
+
+The present article uses that intuition to frame a cross-country hypothesis: countries with higher AI adoption may also contain more people who are willing or able to use specialized privacy-enhancing technologies such as Tor. This is not a claim about identical motivations. Instead, it is a claim about shared technological environments. Countries that adopt AI quickly may also be countries in which technically sophisticated user communities are more active overall.
+
+## WildChat as a Proxy for AI Uptake
+
+WildChat provides a useful trace for testing this idea because it records real user interactions with an AI assistant across countries and months. In this paper, I interpret WildChat conversation volume as a proxy for AI adoption intensity rather than as a direct measure of Tor-related interest. The key advantage is comparability: WildChat provides a common interaction environment in which country-month differences in AI usage can be measured consistently.
+
+At the same time, WildChat also makes it possible to inspect the composition of AI use. Users do not all talk about the same things. Some country-months may have heavier discussion of Tor itself, digital rights, or drug-market-related issues. These topic-composition measures are useful secondary variables because they help determine whether any AI-adoption relationship is simply about volume or instead reflects particular clusters of technical or sensitive discussion on the platform.
+
+Chen et al. (2024) remain relevant here as a related precedent rather than as the organizing frame of this article. Their work shows that country-level Tor usage can be studied with panel data and that public informational environments matter. The present study takes from that precedent the country-month design and the idea that Tor use is embedded in broader digital environments, but it asks a different question: whether AI adoption itself travels with Tor usage.
+
+# Methods
+
+## Data Sources
+
+The analysis combines two data sources. Tor usage comes from Tor Metrics, using country-level relay-user counts that are aggregated to monthly average users by country. AI-adoption data come from WildChat, a large translated corpus of AI-assistant conversations with timestamps, country labels, and user-assistant exchanges.
+
+## Unit of Analysis and Panel Construction
+
+The unit of analysis is the country-month. WildChat conversations are assigned to country-month cells using the top-level conversation country label and timestamp. Country labels are harmonized to Tor country codes, and monthly WildChat aggregates are merged with monthly Tor usage. The main panel retains country-month cells with at least 25 WildChat conversations.
+
+This design does not identify causal effects. Rather, it examines whether within-country changes over time in AI-adoption intensity are associated with within-country changes in Tor usage after country and month fixed effects are absorbed.
+
+## Outcome Variable
+
+The dependent variable is logged monthly Tor relay usage by country. The log transformation follows standard practice in this literature because Tor usage is highly skewed across countries.
+
+## Main Predictor: AI Adoption
+
+The paper's main predictor is logged WildChat conversation volume in each country-month. I interpret this as a proxy for AI adoption intensity or AI-use penetration within the WildChat environment. The logic is behavioral rather than attitudinal: more country-month WildChat activity indicates greater AI interaction volume in that country-month.
+
+## Secondary Topic-Composition Measures
+
+Three topic-share variables are retained as secondary explanatory measures:
+
+**Tor-related share** captures discussion directly about Tor, Tor Browser, Tails, PGP, onion services, and closely related technical language.
+
+**Digital-rights-related share** captures privacy, surveillance, censorship, and internet-freedom language.
+
+**Drug-markets-related share** captures dark-web, deep-web, Silk Road, illicit procurement, and related hidden-market language.
+
+These are not the paper's main explanatory structure. Instead, they are used to assess whether the composition of AI interactions helps explain Tor usage beyond overall AI adoption intensity.
+
+## Control Variables
+
+The models also include mean turns per conversation, language-composition controls, and two broader sensitive-discussion controls: mental-health share and substance-use share. These help distinguish the main AI-adoption signal from broader variation in platform use and conversational content.
+
+## Analytical Approach
+
+The main analysis uses two-way fixed-effects models with country-clustered standard errors. The baseline specification can be written as:
+
+$$
+\log(\text{TorUsers}_{ct}) = \alpha_c + \gamma_t + \beta \log(\text{WildChatConversations}_{ct}) + \delta X_{ct} + \varepsilon_{ct}
+$$
+
+where $\alpha_c$ denotes country fixed effects, $\gamma_t$ denotes month fixed effects, and $X_{ct}$ collects the control variables used in richer specifications. The main model sequence begins with a baseline association between logged WildChat conversations and logged Tor users, then adds conversational-depth and language controls, and finally adds topic-composition measures. In the fullest main model, $X_{ct}$ includes Tor-related, digital-rights-related, and drug-markets-related topic shares together with the broader control variables.
+
+As an appendix extension, I also attempted a country random-intercept model with public country-level covariates drawn from Freedom House and the World Bank, including freedom status, internet penetration, population, and trade openness. Those covariates were merged to the monthly panel by country and calendar year. However, requiring all four structural covariates reduced usable coverage to 76.7\% of panel rows and 81.1\% of countries, so the mixed-effects extension is treated as exploratory and is not emphasized in the manuscript's substantive interpretation.
+
+The interpretation is explicitly associational. WildChat is a platform-specific trace, not a representative measure of national AI use. Similarly, Tor relay-user counts do not reveal why people use Tor. The analysis therefore identifies country-month co-movement rather than a causal pathway from AI adoption to Tor usage.
+
+# Results
+
+## Descriptive Analysis
+
+The analysis panel contains 1,097 country-month observations across 127 countries from April 2023 to April 2024. Among country-months meeting the minimum activity threshold, the average monthly Tor count is 48,621.16 users and the average country-month includes 741.75 WildChat conversations. Mean topic shares are 15.83% for Tor-related discussion, 1.77% for digital-rights-related discussion, 0.42% for drug-markets-related discussion, 2.86% for mental-health discussion, and 10.14% for substance-use discussion.
+
+## Main Regression
+
+The core hypothesis predicts that more AI adoption should be associated with more Tor usage. The data do not support that expectation. In the baseline fixed-effects model, logged WildChat conversation volume is slightly negative and statistically imprecise ($b = -0.008$, 95% CI [-0.047, 0.032]). The estimate remains essentially unchanged after adding conversational-depth, language, and broader-topic controls ($b = -0.008$, 95% CI [-0.052, 0.035]). When topic-composition measures are added, the AI-adoption coefficient is still near zero and imprecise ($b = -0.005$, 95% CI [-0.048, 0.037]).
+
+Substantively, this is a straightforward null result. Countries with more WildChat activity in a given month do not appear to have systematically higher Tor usage in the same month once country and month fixed effects are taken into account. In other words, a simple shared early-adopter or technical-sophistication story does not receive support in this panel.
+
+Table 1
+
+*Main Regression Results for AI Adoption and Tor Usage*
+
+| Predictor | AI baseline | AI + controls | AI + topic mix |
+|:---|:---:|:---:|:---:|
+| Log WildChat conversations | -0.008 | -0.008 | -0.005 |
+|  | [-0.047, 0.032] | [-0.052, 0.035] | [-0.048, 0.037] |
+| Tor-related share | -- | -- | -0.130 |
+|  | -- | -- | [-0.280, 0.020] |
+| Digital-rights-related share | -- | -- | 0.072 |
+|  | -- | -- | [-0.303, 0.447] |
+| Drug-markets-related share | -- | -- | 0.815 |
+|  | -- | -- | [-0.704, 2.333] |
+| *N* | 1,083 | 1,083 | 1,083 |
+| *R*² | 0.984 | 0.984 | 0.985 |
+
+*Note.* Entries are unstandardized coefficients with 95% confidence intervals in brackets from country and month fixed-effects models predicting logged monthly Tor users. The first model includes only the AI-adoption proxy. The second adds conversational-depth, language, and broader-topic controls. The third adds the topic-composition measures. Dashes indicate that a variable is not included in that specification. * p < .05, ** p < .01, *** p < .001.
+
+## Topic Composition
+
+The topic-composition results add nuance but do not alter the core null. Conditional on AI-adoption volume, Tor-related share is directionally negative in both the single-topic model ($b = -0.128$, 95% CI [-0.276, 0.020]) and the joint topic model ($b = -0.130$, 95% CI [-0.280, 0.020]). Digital-rights-related share is modestly positive but imprecise ($b = 0.122$, 95% CI [-0.256, 0.500] in the single-topic model; $b = 0.072$, 95% CI [-0.303, 0.447] in the joint model). Drug-markets-related share is larger in magnitude but also very imprecise ($b = 0.783$, 95% CI [-0.718, 2.285] in the single-topic model; $b = 0.815$, 95% CI [-0.704, 2.333] in the joint model).
+
+The notable pattern is therefore not a positive AI-adoption coefficient, but a weak negative Tor-related composition signal. This may indicate that country-months with more Tor-themed AI conversation are not necessarily country-months with more Tor usage. Such discussion may instead reflect explanation, controversy, or information-seeking about Tor rather than direct behavioral uptake.
+
+## Lagged and Sensitivity Results
+
+The lagged AI-adoption model also does not support the main hypothesis. Lagged logged WildChat conversations are close to zero and statistically imprecise ($b = 0.003$, 95% CI [-0.035, 0.040]). The sensitivity model, which uses WildChat conversations in thousands and a stricter minimum-activity threshold, likewise remains null ($b = 0.016$, 95% CI [-0.029, 0.060]).
+
+Together, these results indicate that the main finding is stable across alternative specifications: country-month AI-adoption intensity, at least as proxied by WildChat volume, is not positively associated with country-month Tor usage in this panel.
+
+# Discussion
+
+This paper began from a plausible idea: technically sophisticated populations may be early adopters of both generative AI and privacy-enhancing tools such as Tor. If that were true at the country-month level, one would expect countries with more intensive AI uptake to display higher Tor usage. The results do not support that story.
+
+The null finding matters because the underlying hypothesis is intuitively attractive. Tor is a specialized tool, and WildChat users are clearly engaged with AI technology. Yet country-month WildChat volume does not positively predict Tor usage in any of the main models. This suggests that the overlap between AI adoption and Tor use is not well captured by a simple national early-adopter environment.
+
+One implication is that technical sophistication may be too broad a concept for this purpose. Adopting AI assistants and using Tor may both require digital familiarity, but they may still be driven by very different motives, constraints, and user communities. AI adoption can reflect convenience, productivity, experimentation, or curiosity. Tor use may depend more heavily on privacy concerns, political context, niche subcultures, or specific task demands. A population can therefore be active in one domain without being active in the other.
+
+The topic-composition findings reinforce this caution. Digital-rights-related and drug-markets-related shares are directionally positive but highly imprecise, while Tor-related share is negative and closer to statistical threshold. That pattern is more consistent with a story about heterogeneous meanings of AI use than with a unified adoption ecology. AI conversations about Tor may often be descriptive, journalistic, or exploratory rather than signals of active Tor uptake.
+
+This does not make the approach uninformative. On the contrary, the study shows that AI-interaction corpora can be used to test macro-level hypotheses about digital behavior and technology adoption. The result is simply that, in this case, the proposed relationship is weak. That is itself useful evidence against an overly general claim that digitally sophisticated countries will automatically show parallel adoption of AI and anonymity tools.
+
+An exploratory appendix extension using public structural covariates does not materially change that conclusion, but it does add some descriptive context about between-country differences. In the mixed-effects robustness check, the AI-adoption coefficient remains small and statistically imprecise, while lower freedom status, higher internet penetration, and larger population are all associated with higher cross-national Tor usage. Those patterns are substantively plausible, but because the merged public-data sample is incomplete, they are best read as exploratory structure rather than as a fully parallel alternative to the main fixed-effects analysis.
+
+# Limitations
+
+Several limitations remain important. First, WildChat volume is a proxy for AI adoption intensity, not a definitive measure of national AI penetration. Second, WildChat users are not a representative sample of national publics. Third, the topic-share variables are transparent rule-based proxies and may include false positives or false negatives. Fourth, Tor relay-user counts reveal usage levels but not users' motivations. Fifth, the attempted public-data extension using Freedom House and World Bank covariates was limited by incomplete country-year coverage after harmonization, so the mixed-effects appendix remains exploratory rather than a fully parallel alternative design. Finally, the fixed-effects models identify association rather than causation.
+
+# Conclusion
+
+This article reframes the WildChat-Tor project as a test of whether AI adoption and Tor usage are linked through country-level technical sophistication or early-adopter environments. Using a country-month panel of WildChat and Tor usage, I find little support for that hypothesis. WildChat volume is not positively associated with Tor usage in the baseline, controlled, or topic-adjusted models. Topic composition adds some nuance, especially a negative Tor-related discussion coefficient, but it does not overturn the main null. The broader contribution is therefore a cautionary one: AI adoption and Tor usage should not be assumed to move together simply because both are associated with technologically engaged users.
+
+# References
+
+Chen, Z., Jardine, E., Liu, X. F., & Zhu, J. J. H. (2024). Seeking anonymity on the Internet: The knowledge accumulation process and global usage of the Tor network. *New Media & Society, 26*(2), 1074--1095.
+
+Dingledine, R., Mathewson, N., & Syverson, P. (2004). Tor: The second-generation onion router. *Proceedings of the 13th USENIX Security Symposium*, 303--320.
+
+Jardine, E. (2018a). Privacy, censorship, data breaches and internet freedom: Global concern with the Tor anonymity network. *New Media & Society, 20*(4), 1561--1571.
+
+Jardine, E. (2018b). Tor, what is it good for? Political repression and the use of online anonymity-granting technologies. *New Media & Society, 20*(2), 435--452.
+
+Jardine, E., Lindner, A. M., & Owenson, G. (2020). The potential harms of the Tor anonymity network cluster disproportionately in free countries. *Proceedings of the National Academy of Sciences, 117*(50), 31716--31721.
+
+Rogers, E. M. (2003). *Diffusion of innovations* (5th ed.). Free Press.
+
+\newpage
+
+
+# Appendix
+
+Table A1
+
+*Topic-Composition Models Conditional on AI Adoption*
+
+| Predictor | AI + Tor-related | AI + digital rights | AI + drug markets | AI + all topics |
+|:---|:---:|:---:|:---:|:---:|
+| Log WildChat conversations | -0.006 | -0.009 | -0.008 | -0.005 |
+|  | [-0.048, 0.037] | [-0.052, 0.035] | [-0.051, 0.034] | [-0.048, 0.037] |
+| Tor-related share | -0.128 | -- | -- | -0.130 |
+|  | [-0.276, 0.020] | -- | -- | [-0.280, 0.020] |
+| Digital-rights-related share | -- | 0.122 | -- | 0.072 |
+|  | -- | [-0.256, 0.500] | -- | [-0.303, 0.447] |
+| Drug-markets-related share | -- | -- | 0.783 | 0.815 |
+|  | -- | -- | [-0.718, 2.285] | [-0.704, 2.333] |
+| Mental-health share | 0.287 | 0.191 | 0.137 | 0.220 |
+|  | [-0.331, 0.905] | [-0.391, 0.773] | [-0.362, 0.636] | [-0.291, 0.731] |
+| Substance-use share | 0.141 | 0.075 | 0.053 | 0.094 |
+|  | [-0.054, 0.335] | [-0.081, 0.231] | [-0.082, 0.188] | [-0.072, 0.260] |
+| *N* | 1,083 | 1,083 | 1,083 | 1,083 |
+| *R*² | 0.985 | 0.985 | 0.985 | 0.985 |
+
+*Note.* Entries are unstandardized coefficients with 95% confidence intervals in brackets from country and month fixed-effects models predicting logged monthly Tor users. Each model conditions on the AI-adoption proxy and the displayed topic-composition variable(s). Broader controls for conversational depth and language composition are included but omitted from the table for readability. Dashes indicate that a variable is not included in that specification. * p < .05, ** p < .01, *** p < .001.
+
+\newpage
+
+Table A2
+
+*Lagged and Sensitivity AI-Adoption Models*
+
+| Predictor | Lagged AI adoption | Sensitivity model |
+|:---|:---:|:---:|
+| Lagged log WildChat conversations | 0.003 | -- |
+|  | [-0.035, 0.040] | -- |
+| WildChat conversations (thousands) | -- | 0.016 |
+|  | -- | [-0.029, 0.060] |
+| Mental-health share | 0.109 | 0.247 |
+|  | [-0.466, 0.683] | [-0.458, 0.952] |
+| Substance-use share | 0.086 | 0.111 |
+|  | [-0.068, 0.240] | [-0.088, 0.310] |
+| Mean turns | 0.003 | 0.005 |
+|  | [-0.017, 0.023] | [-0.021, 0.032] |
+| English-share control | -0.060 | -0.066 |
+|  | [-0.217, 0.097] | [-0.245, 0.112] |
+| *N* | 960 | 884 |
+| *R*² | 0.985 | 0.981 |
+
+*Note.* Entries are unstandardized coefficients with 95% confidence intervals in brackets. The lagged model uses one-month lagged WildChat volume as the AI-adoption proxy. The sensitivity model rescales WildChat volume to thousands of conversations and applies a stricter minimum activity threshold. All specifications include country and month fixed effects plus the displayed controls. * p < .05, ** p < .01, *** p < .001.
+
+\newpage
+
+I assembled an exploratory country-year covariate file from Freedom House and World Bank indicators in order to estimate a random-intercept mixed-effects extension parallel to the main fixed-effects design. The intended covariates were freedom status, internet penetration, total population, and trade openness, merged to the monthly panel by country and calendar year.
+
+The merge was only partially successful. Requiring all four structural covariates together yielded usable data for 841 of 1,097 country-month rows (76.7\%) and 103 of 127 countries (81.1\%). That level of attrition is substantial enough to risk changing the composition of the analysis sample in ways that are difficult to diagnose cleanly. I therefore treat the mixed-effects extension as exploratory and do not emphasize it in the paper's main substantive claims.
+
+This choice is deliberate rather than evasive. The principal contribution of the article is the within-country country-month fixed-effects test of whether WildChat-measured AI adoption moves with Tor usage. The public-data extension was attempted as a secondary robustness exercise, but the merged coverage is not strong enough to displace the fixed-effects results as the paper's main evidentiary base.
+
+Table A3
+
+*Exploratory Mixed-Effects Models With Public Structural Covariates*
+
+| Predictor | Mixed baseline | Mixed + structural covariates |
+|:---|:---:|:---:|
+| Log WildChat conversations | 0.017 | 0.013 |
+|  | [-0.008, 0.042] | [-0.013, 0.038] |
+| Freedom status: Partly Free | -- | -0.965 |
+|  | -- | [-1.389, -0.541] |
+| Freedom status: Not Free | -- | -1.114 |
+|  | -- | [-1.543, -0.685] |
+| Internet penetration | -- | 0.029*** |
+|  | -- | [0.019, 0.038] |
+| Population (log) | -- | 0.672*** |
+|  | -- | [0.522, 0.822] |
+| Economic openness | -- | 0.001 |
+|  | -- | [-0.002, 0.004] |
+| *N* | 841 | 841 |
+
+*Note.* Entries are mixed-effects fixed coefficients with 95% confidence intervals in brackets from country random-intercept models predicting logged monthly Tor users. The second model adds public structural covariates from Freedom House and the World Bank. These appendix estimates are exploratory because the merged structural-covariate sample covers 76.7% of rows and 81.1% of countries in the main panel. Dashes indicate that a variable is not included in that specification. * p < .05, ** p < .01, *** p < .001.
+
+\newpage

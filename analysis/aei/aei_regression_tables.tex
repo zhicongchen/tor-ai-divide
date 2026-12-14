@@ -1,0 +1,138 @@
+\begin{table}[htbp]
+   \caption{\label{tab:aei_main} Tor bridge usage and Claude (AEI) vs. WildChat usage, Claude-supported countries}
+   \centering
+   \begin{tabular}{lcccccc}
+      \tabularnewline \midrule \midrule
+      Dependent Variables: & \multicolumn{4}{c}{Log Claude usage index (AEI)} & \multicolumn{2}{c}{Log WildChat conv. per million}\\
+      Model:                                                                 & (1)            & (2)             & (3)             & (4)             & (5)            & (6)\\  
+      \midrule
+      \emph{Variables}\\
+      Constant                                                               & -2.916$^{***}$ & -2.534$^{***}$  & -2.514$^{***}$  &                 & -8.639$^{***}$ & -6.446$^{***}$\\   
+                                                                             & (0.5318)       & (0.4738)        & (0.4807)        &                 & (2.046)        & (1.919)\\   
+      Log bridge users per million                                           & 0.4730$^{***}$ & 0.3416$^{***}$  & 0.3882$^{***}$  & 0.3372$^{***}$  & 1.056$^{***}$  & 0.7175$^{***}$\\   
+                                                                             & (0.0475)       & (0.0488)        & (0.0733)        & (0.0602)        & (0.1749)       & (0.1772)\\   
+      Internet penetration                                                   & 0.0191$^{***}$ & 0.0187$^{***}$  & 0.0169$^{***}$  & 0.0144$^{***}$  & 0.0325$^{***}$ & 0.0177$^{**}$\\   
+                                                                             & (0.0026)       & (0.0024)        & (0.0029)        & (0.0036)        & (0.0063)       & (0.0083)\\   
+      Population (log)                                                       & 0.0074         & 0.0009          & 0.0035          & 0.0038          & 0.4371$^{***}$ & 0.4340$^{***}$\\   
+                                                                             & (0.0294)       & (0.0263)        & (0.0268)        & (0.0235)        & (0.1171)       & (0.1137)\\   
+      Repression score (standardized)                                        &                & -0.3447$^{***}$ & -0.4906$^{***}$ & -0.5091$^{***}$ & 0.0640         & 0.4921\\   
+                                                                             &                & (0.0605)        & (0.1348)        & (0.1326)        & (0.4196)       & (0.4353)\\   
+      Log bridge users per million $\times$ Repression score (standardized)  &                &                 & 0.0577          & 0.0910$^{*}$    & 0.0654         & 0.0150\\   
+                                                                             &                &                 & (0.0539)        & (0.0487)        & (0.1506)       & (0.1466)\\   
+      Log Claude usage index (AEI)                                           &                &                 &                 &                 &                & 0.8726$^{***}$\\   
+                                                                             &                &                 &                 &                 &                & (0.2539)\\   
+      \midrule
+      \emph{Fixed-effects}\\
+      Income group                                                           &                &                 &                 & Yes             &                & \\  
+      \midrule
+      \emph{Fit statistics}\\
+      Observations                                                           & 118            & 118             & 118             & 118             & 118            & 118\\  
+      R$^2$                                                                  & 0.81675        & 0.86619         & 0.86813         & 0.88801         & 0.64549        & 0.67189\\  
+      Within R$^2$                                                           &                &                 &                 & 0.55087         &                & \\  
+      \midrule \midrule
+      \multicolumn{7}{l}{\emph{Heteroskedasticity-robust standard-errors in parentheses}}\\
+      \multicolumn{7}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
+   \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+   \caption{\label{tab:aei_coverage} WildChat activity in Claude-unsupported regions and coverage models}
+   \centering
+   \begin{tabular}{lccc}
+      \tabularnewline \midrule \midrule
+      Dependent Variables:                                             & Log WildChat conv. per million & Published in AEI & Observed in WildChat\\  
+      Model:                                                           & (1)                            & (2)              & (3)\\  
+      \midrule
+      \emph{Variables}\\
+      Constant                                                         & -12.21$^{***}$                 & -2.275$^{***}$   & -2.871$^{***}$\\   
+                                                                       & (0.9747)                       & (0.2159)         & (0.1896)\\   
+      Log bridge users per million                                     & 0.8520$^{***}$                 & 0.0423           & 0.1055$^{***}$\\   
+                                                                       & (0.1628)                       & (0.0272)         & (0.0285)\\   
+      Claude unsupported region                                        & 1.471$^{*}$                    &                  &   \\   
+                                                                       & (0.8834)                       &                  &   \\   
+      Repression score (standardized)                                  & -0.0908                        & -0.0624$^{*}$    & -0.0092\\   
+                                                                       & (0.1453)                       & (0.0327)         & (0.0302)\\   
+      Internet penetration                                             & 0.0269$^{***}$                 & 0.0063$^{***}$   & 0.0076$^{***}$\\   
+                                                                       & (0.0064)                       & (0.0015)         & (0.0013)\\   
+      Population (log)                                                 & 0.6904$^{***}$                 & 0.1531$^{***}$   & 0.1680$^{***}$\\   
+                                                                       & (0.0612)                       & (0.0138)         & (0.0124)\\   
+      Log bridge users per million $\times$ Claude unsupported region  & -0.2591                        &                  &   \\   
+                                                                       & (0.3338)                       &                  &   \\   
+      \midrule
+      \emph{Fit statistics}\\
+      Observations                                                     & 179                            & 169              & 169\\  
+      R$^2$                                                            & 0.66456                        & 0.52688          & 0.64456\\  
+      Adjusted R$^2$                                                   & 0.65286                        & 0.51534          & 0.63589\\  
+      \midrule \midrule
+      \multicolumn{4}{l}{\emph{Heteroskedasticity-robust standard-errors in parentheses}}\\
+      \multicolumn{4}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
+   \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+   \caption{\label{tab:aei_composition} Claude usage composition (AEI), Claude-supported countries}
+   \centering
+   \begin{tabular}{lccccc}
+      \tabularnewline \midrule \midrule
+      Dependent Variables:            & aei\_use\_case\_work\_pct     & aei\_use\_case\_personal\_pct     & aei\_use\_case\_coursework\_pct     & aei\_req\_emotional\_support\_pct     & aei\_req\_cybersecurity\_pct\\     
+      Model:                          & (1)                           & (2)                               & (3)                                 & (4)                                   & (5)\\  
+      \midrule
+      \emph{Variables}\\
+      Constant                        & 35.11$^{***}$                 & 15.02$^{***}$                     & 49.87$^{***}$                       & 1.374                                 & 1.790$^{***}$\\   
+                                      & (7.470)                       & (5.560)                           & (8.326)                             & (0.9617)                              & (0.2653)\\   
+      Log bridge users per million    & -0.0029                       & 3.715$^{***}$                     & -3.713$^{***}$                      & 0.2992$^{***}$                        & -0.0085\\   
+                                      & (0.5852)                      & (0.4649)                          & (0.7013)                            & (0.0762)                              & (0.0183)\\   
+      Repression score (standardized) & -0.5528                       & 0.1963                            & 0.3568                              & -0.1013                               & 0.1294$^{***}$\\   
+                                      & (0.9151)                      & (0.6017)                          & (0.8547)                            & (0.0870)                              & (0.0389)\\   
+      Internet penetration            & 0.0456                        & 0.0320                            & -0.0775$^{**}$                      & $-2.72\times 10^{-6}$                 & -0.0012\\   
+                                      & (0.0376)                      & (0.0248)                          & (0.0375)                            & (0.0034)                              & (0.0014)\\   
+      Population (log)                & 0.2020                        & 0.5516$^{*}$                      & -0.7538                             & 0.0461                                & -0.0669$^{***}$\\   
+                                      & (0.3943)                      & (0.2931)                          & (0.4561)                            & (0.0537)                              & (0.0133)\\   
+      \midrule
+      \emph{Fit statistics}\\
+      Observations                    & 118                           & 118                               & 118                                 & 118                                   & 83\\  
+      R$^2$                           & 0.04088                       & 0.57578                           & 0.44901                             & 0.34062                               & 0.40157\\  
+      Adjusted R$^2$                  & 0.00693                       & 0.56076                           & 0.42951                             & 0.31728                               & 0.37088\\  
+      \midrule \midrule
+      \multicolumn{6}{l}{\emph{Heteroskedasticity-robust standard-errors in parentheses}}\\
+      \multicolumn{6}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
+   \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+   \caption{\label{tab:aei_robustness} Robustness: WildChat models with period-matched (Apr 2023-Apr 2024) bridge usage}
+   \centering
+   \begin{tabular}{lccc}
+      \tabularnewline \midrule \midrule
+      Dependent Variable: & \multicolumn{3}{c}{Log WildChat conv. per million}\\
+      Model:                                                                           & (1)            & (2)            & (3)\\  
+      \midrule
+      \emph{Variables}\\
+      Constant                                                                         & -8.230$^{***}$ & -5.997$^{***}$ & -11.45$^{***}$\\   
+                                                                                       & (2.015)        & (1.870)        & (0.9582)\\   
+      Log bridge users per million (2023-24)                                           & 1.083$^{***}$  & 0.6840$^{***}$ & 1.020$^{***}$\\   
+                                                                                       & (0.1821)       & (0.2148)       & (0.1719)\\   
+      Repression score (standardized)                                                  & 0.2193         & 0.6263         & -0.0224\\   
+                                                                                       & (0.4161)       & (0.4324)       & (0.1394)\\   
+      Internet penetration                                                             & 0.0353$^{***}$ & 0.0198$^{**}$  & 0.0255$^{***}$\\   
+                                                                                       & (0.0067)       & (0.0081)       & (0.0061)\\   
+      Population (log)                                                                 & 0.4121$^{***}$ & 0.4126$^{***}$ & 0.6458$^{***}$\\   
+                                                                                       & (0.1153)       & (0.1119)       & (0.0609)\\   
+      Log bridge users per million (2023-24) $\times$ Repression score (standardized)  & 0.0120         & -0.0365        &   \\   
+                                                                                       & (0.1644)       & (0.1600)       &   \\   
+      Log Claude usage index (AEI)                                                     &                & 0.9186$^{***}$ &   \\   
+                                                                                       &                & (0.2816)       &   \\   
+      Claude unsupported region                                                        &                &                & 1.877$^{**}$\\   
+                                                                                       &                &                & (0.8168)\\   
+      Log bridge users per million (2023-24) $\times$ Claude unsupported region        &                &                & -0.5770$^{*}$\\   
+                                                                                       &                &                & (0.3145)\\   
+      \midrule
+      \emph{Fit statistics}\\
+      Observations                                                                     & 118            & 118            & 179\\  
+      R$^2$                                                                            & 0.63404        & 0.66221        & 0.67121\\  
+      Adjusted R$^2$                                                                   & 0.61771        & 0.64395        & 0.65974\\  
+      \midrule \midrule
+      \multicolumn{4}{l}{\emph{Heteroskedasticity-robust standard-errors in parentheses}}\\
+      \multicolumn{4}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
+   \end{tabular}
+\end{table}
