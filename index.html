@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Is Counted in AI Adoption? Censorship, Circumvention, and Vendor Geofencing in Generative AI Usage</title>
+<meta name="description" content="States block AI services, vendors geofence them, and regulators suspend them. Linking Tor bridge users to WildChat and the Anthropic Economic Index shows who global AI-usage statistics can and cannot see. An interactive summary of the study.">
+<meta name="keywords" content="generative AI, AI adoption, AI divide, censorship, circumvention, Tor bridges, geofencing, Web fragmentation, WildChat, Anthropic Economic Index, digital divide">
+<meta name="theme-color" content="#0b0a0f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://zhicongchen.github.io/tor-ai-divide/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quattrocento+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0a0f'/%3E%3Cpath d='M22 12v40' stroke='%23a99cf6' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M42 12v40' stroke='%23e76624' stroke-width='5' stroke-linecap='round' stroke-dasharray='6 6'/%3E%3C/svg%3E">
+
+<!-- Open Graph / social previews -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Who Is Counted in AI Adoption?">
+<meta property="og:title" content="Who Is Counted in AI Adoption? Censorship, circumvention, and vendor geofencing">
+<meta property="og:description" content="Vendor AI-usage indices cannot see the regions vendors do not serve. Those regions hold a third of WildChat's conversations and most of the world's Tor bridge users.">
+<meta property="og:url" content="https://zhicongchen.github.io/tor-ai-divide/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Who Is Counted in AI Adoption?">
+<meta name="twitter:description" content="States block AI, vendors geofence it. First-party AI statistics miss 13 regions that hold 34% of WildChat conversations and 58.5% of Tor bridge users.">
+
+<style>
+:root{
+  --bg:#0b0a0f; --bg-2:#0f0d15; --surface:#15131c; --surface-2:#1b1924; --surface-3:#23202e;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --ink:#efedf5; --ink-2:#a9a5b8; --ink-3:#7c788e;
+  --accent:#a99cf6; --accent-2:#9887ef; --accent-wash:rgba(152,135,239,.13);
+  --SUP:#338ced; --UNS:#e76624; --CN:#00a888; --NR:#5f5b6b;
+  --good:#53c556; --bad:#e5484d;
+  --grid:#2a2833; --axis:#4a4754;
+  --sans:"Quattrocento Sans","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:var(--sans);
+  --code:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace;
+  --max:1160px; --r:16px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(1100px 620px at 78% -8%,rgba(152,135,239,.16),transparent 62%),
+             radial-gradient(800px 500px at -10% 18%,rgba(231,102,36,.06),transparent 60%)}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#c9c0ff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#120f1d;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(11,10,15,.78);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.brand svg{flex:none}
+.nav-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{color:var(--ink-2);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+.nav-links a.active{color:var(--ink);background:var(--accent-wash)}
+.gh-btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line-2);padding:7px 12px;border-radius:10px;white-space:nowrap}
+.gh-btn:hover{background:var(--surface-2);color:var(--ink)}
+@media (max-width:860px){.nav-links{display:none}.brand span{display:none}.nav .wrap{justify-content:space-between}}
+
+/* ---------- hero ---------- */
+.hero{padding:72px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:7px 12px;color:var(--ink-2);font:500 12.5px/1 var(--mono);letter-spacing:.04em}
+.pill b{color:var(--ink);font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px rgba(83,197,86,.18)}
+h1{font:300 clamp(40px,5.6vw,68px)/1.02 var(--sans);letter-spacing:-.03em;margin:22px 0 14px;text-wrap:balance}
+h1 em, h2 em{font-style:italic;font-weight:400;color:var(--accent)}
+.subtitle{font:400 clamp(19px,2.1vw,24px)/1.35 var(--sans);letter-spacing:-.01em;color:var(--ink-2);margin:0 0 22px;text-wrap:balance}
+.lede{color:var(--ink-2);font-size:17.5px;max-width:62ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;font:600 15px/1 var(--sans);padding:13px 18px;border-radius:12px;text-decoration:none;border:1px solid var(--line-2);color:var(--ink);background:var(--surface);cursor:pointer;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.btn:hover{transform:translateY(-1px);background:var(--surface-2);color:var(--ink);border-color:rgba(255,255,255,.22)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#14101f}
+.btn.primary:hover{background:#bcb2ff;color:#14101f}
+.btn svg{flex:none}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:22px;font-size:13.5px;color:var(--ink-3)}
+.share a,.share button{color:var(--ink-2);font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.share a:hover,.share button:hover{color:var(--ink)}
+.borders{position:relative;max-width:470px;width:100%;justify-self:center;margin:0}
+.borders svg{width:100%;height:auto;overflow:visible;display:block}
+.borders .nd rect{fill:var(--surface-2);stroke:var(--line-2);stroke-width:1.2}
+.borders .nd.official rect{fill:rgba(51,140,237,.10);stroke:rgba(51,140,237,.55)}
+.borders .nd.gateway rect{fill:rgba(231,102,36,.10);stroke:rgba(231,102,36,.55)}
+.borders .t1{fill:var(--ink);font:700 13px var(--sans)}
+.borders .t2{fill:var(--ink-3);font:400 11.5px var(--sans)}
+.borders .hd{fill:var(--ink-3);font:700 10.5px var(--sans);letter-spacing:.12em}
+.flow{fill:none;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 7;animation:flow 1.4s linear infinite}
+.flow.ok{stroke:#cfc9de}
+.flow.alt{stroke:var(--UNS)}
+.stop{fill:none;stroke:#6e6a7e;stroke-width:2;stroke-linecap:round}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.borders-cap{font:500 12.5px/1.5 var(--mono);color:var(--ink-3);text-align:center;margin-top:10px;letter-spacing:.02em}
+@media (max-width:900px){.hero{padding-top:44px}.hero-grid{grid-template-columns:1fr}.borders{max-width:420px}}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:28px 0 0}
+.stat{background:var(--surface);padding:22px 20px}
+.stat .n{font:600 32px/1.1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.stat .l{color:var(--ink-2);font-size:13.5px;margin-top:6px;line-height:1.4}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:span 2}}
+
+/* ---------- sections ---------- */
+section{padding:88px 0 0}
+.sec-head{max-width:760px;margin-bottom:34px}
+.kicker{font:700 12.2px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:22px;height:1px;background:var(--accent)}
+h2{font:400 clamp(32px,4vw,50px)/1.05 var(--sans);letter-spacing:-.025em;margin:14px 0 14px;text-wrap:balance}
+h3{font:400 23px/1.15 var(--sans);margin:0 0 8px;letter-spacing:-.015em}
+.sec-head p{color:var(--ink-2);font-size:17px;margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.small{font-size:13.5px;color:var(--ink-3);line-height:1.55}
+.note{margin-top:14px}
+
+/* question */
+.question{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch}
+.question .prose p{color:var(--ink-2);margin:0 0 14px;font-size:16.5px}
+.question .prose p strong{color:var(--ink);font-weight:600}
+.rq{padding:28px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,rgba(152,135,239,.14),rgba(152,135,239,.03) 60%),var(--surface);border-color:rgba(169,156,246,.28)}
+.rq .label{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.rq ol{margin:0;padding:0;list-style:none;counter-reset:rq;display:grid;gap:14px}
+.rq li{counter-increment:rq;display:grid;grid-template-columns:44px 1fr;gap:6px;font:400 18px/1.35 var(--sans);letter-spacing:-.01em}
+.rq li::before{content:"RQ" counter(rq);font:700 12.5px/1.9 var(--mono);color:var(--accent);letter-spacing:.04em}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.dual div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(0,0,0,.18)}
+.dual b{display:block;font-size:14px;margin-bottom:2px}
+.dual span{font-size:13.5px;color:var(--ink-2);line-height:1.45;display:block}
+@media (max-width:860px){.question{grid-template-columns:1fr}}
+
+/* findings */
+.findings{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.finding{padding:28px 28px 24px;position:relative;overflow:hidden;transition:border-color .2s ease,transform .2s ease}
+.finding:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.finding .num{font:500 12.5px/1 var(--mono);color:var(--ink-3);letter-spacing:.08em}
+.finding h3{margin:14px 0 10px;font-size:24px}
+.finding p{color:var(--ink-2);margin:0 0 18px;font-size:15.5px}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 12px;font:500 13px/1.2 var(--sans);background:var(--surface-3);color:var(--ink);border:1px solid var(--line)}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:760px){.findings{grid-template-columns:1fr}}
+
+/* access regimes */
+.regimes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.regime{padding:24px 22px 20px;display:flex;flex-direction:column}
+.regime .step{font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.regime h3{margin:12px 0 6px;font-size:21px}
+.regime .what{color:var(--ink-2);font-size:14.5px;margin:0 0 14px;line-height:1.5}
+.regime .src{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+.regime .src b{color:var(--ink-2);font-weight:600}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.topics span{font-size:12.5px;padding:4px 9px;border-radius:7px;background:var(--surface-3);color:var(--ink-2);border:1px solid var(--line)}
+.regime.core{background:linear-gradient(170deg,rgba(152,135,239,.16),rgba(152,135,239,.02) 70%),var(--surface);border-color:rgba(169,156,246,.3)}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.method .card{padding:18px 20px}
+.method b{display:block;font-size:14.5px;margin-bottom:4px}
+.method span{color:var(--ink-2);font-size:14px;line-height:1.5;display:block}
+@media (max-width:980px){.regimes,.method{grid-template-columns:1fr}}
+
+/* mechanisms scoreboard */
+.mech{display:grid;grid-template-columns:1fr;gap:0;overflow:hidden}
+.mech table{width:100%;border-collapse:collapse;font-size:14.5px}
+.mech th,.mech td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mech tr:last-child td{border-bottom:0}
+.mech thead th{font:700 12px/1.2 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);background:var(--surface-2)}
+.mech td:first-child{color:var(--ink);font-weight:600;width:30%}
+.mech td{color:var(--ink-2)}
+.mech .grp td{background:rgba(0,0,0,.18);color:var(--accent);font:700 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:10px 18px}
+.verdict{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--ink)}
+.verdict svg{flex:none}
+.verdict.yes svg{color:var(--good)}
+.verdict.no{color:var(--ink-2)}
+.verdict.no svg{color:var(--ink-3)}
+.verdict.mid svg{color:var(--UNS)}
+@media (max-width:720px){.mech th:nth-child(2),.mech td:nth-child(2){display:none}}
+
+/* charts */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-card{padding:22px 22px 14px;min-width:0}
+.chart-card h3{font-size:19px;margin-bottom:4px}
+.chart-card .sub{color:var(--ink-2);font-size:14.5px;margin:0 0 12px;line-height:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:0 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.key{display:inline-block;width:16px;height:2px;border-radius:2px}
+.key.sw{width:10px;height:10px;border-radius:50%}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart svg:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.ax text{fill:var(--ink-3);font:12px var(--sans);font-variant-numeric:tabular-nums}
+.ax .title{fill:var(--ink-2);font-size:12.5px}
+.tip{position:absolute;pointer-events:none;background:#0f0d15;border:1px solid var(--line-2);border-radius:10px;padding:9px 11px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.45);min-width:150px;opacity:0;transition:opacity .12s ease;z-index:5}
+.tip.show{opacity:1}
+.tip .th{color:var(--ink);font-weight:700;font-size:13.5px;margin-bottom:4px}
+.tip .row{display:flex;align-items:center;gap:8px;line-height:1.5}
+.tip .row b{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:auto;padding-left:10px}
+.tip .row span{color:var(--ink-2)}
+.tip .row i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.scatter-card{padding:22px 22px 16px}
+.scatter-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 20px;align-items:flex-start;margin-bottom:8px}
+.scatter-top h3{font-size:21px;margin:0 0 4px}
+.scatter-top .sub{color:var(--ink-2);font-size:14.5px;margin:0;max-width:62ch}
+.readout{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.readout .chip b{font-variant-numeric:tabular-nums}
+.pt{transition:opacity .2s ease}
+.pt.hl{stroke:#fff;stroke-width:2}
+.dim .pt{opacity:.25}
+.dim .pt.hl{opacity:1}
+.trend-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.trend-grid .chart-card{padding:18px 16px 10px}
+.trend-grid h3{font:600 15px/1.3 var(--sans);margin:0 0 2px;display:flex;justify-content:space-between;gap:8px}
+.trend-grid h3 b{font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.trend-grid .sub{font-size:12.5px;margin-bottom:6px;color:var(--ink-3)}
+.trend-grid .chart-card.focus{background:linear-gradient(170deg,rgba(0,168,136,.13),rgba(0,168,136,.02) 70%),var(--surface);border-color:rgba(0,168,136,.38)}
+.shared-legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 14px;font-size:13.5px;color:var(--ink-2)}
+.shared-legend span{display:inline-flex;align-items:center;gap:8px}
+@media (max-width:1040px){.trend-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.chart-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.trend-grid{grid-template-columns:1fr}}
+
+/* coverage */
+.cover{display:grid;grid-template-columns:1fr;gap:16px}
+.share-bar{padding:22px 22px 18px}
+.share-bar h3{font:600 16px/1.3 var(--sans);margin:0 0 4px}
+.share-bar .sub{color:var(--ink-3);font-size:13.5px;margin:0}
+.srow{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;margin-top:14px}
+.srow .lab{font-size:14px;color:var(--ink-2);line-height:1.35}
+.srow .lab b{display:block;color:var(--ink);font-weight:600;font-size:14.5px}
+.stack{display:flex;height:34px;gap:2px;border-radius:8px;overflow:hidden;background:var(--bg-2)}
+.stack div{position:relative;min-width:2px;display:flex;align-items:center;padding:0 10px;font:600 13px/1 var(--sans);color:#fff;white-space:nowrap;overflow:hidden}
+.stack div span{font-variant-numeric:tabular-nums}
+.stack .empty-seg{background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 6px,transparent 6px 12px);color:var(--ink-3)}
+.stack-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink-2);margin-top:16px}
+.stack-legend span{display:inline-flex;align-items:center;gap:7px}
+@media (max-width:620px){.srow{grid-template-columns:1fr;gap:6px}}
+.lang{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.lang li{display:grid;grid-template-columns:150px 1fr 74px;gap:12px;align-items:center;font-size:14px}
+.lang .nm{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang .nm small{color:var(--ink-3);font-size:12px;margin-left:4px}
+.lang .bars{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--bg-2)}
+.lang .bars div{height:100%}
+.lang .v{font:600 13px var(--sans);font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:right}
+.lang li.sep{border-top:1px solid var(--line);padding-top:8px}
+
+/* explorer */
+.explorer{padding:20px 22px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;background:var(--bg-2);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{font:500 13.5px/1 var(--sans);color:var(--ink-2);background:none;border:0;border-radius:8px;padding:8px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--surface-3);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.seg i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.search{flex:1 1 180px;min-width:160px;position:relative}
+.search input{width:100%;font:15px var(--sans);color:var(--ink);background:var(--bg-2);border:1px solid var(--line);border-radius:11px;padding:9px 12px 9px 34px}
+.search input::placeholder{color:var(--ink-3)}
+.search input:focus{outline:none;border-color:var(--accent)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-3)}
+.ex-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink-3);font-size:13px;margin:4px 0 8px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:34px minmax(110px,220px) 1fr;align-items:center;gap:12px;padding:6px 6px;border-radius:8px}
+.rows li:hover{background:var(--surface-2)}
+.rows .rk{color:var(--ink-3);font:500 12.5px var(--mono);text-align:right}
+.rows .nm{font-size:14.5px;display:flex;align-items:center;gap:8px;min-width:0}
+.rows .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{flex:none;font:600 10.5px/1 var(--mono);letter-spacing:.04em;color:var(--ink-2);border:1px solid var(--line-2);border-radius:5px;padding:3px 5px;display:inline-flex;align-items:center;gap:5px}
+.tag i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.track{display:flex;align-items:center;gap:10px;min-width:0}
+.bar{height:12px;border-radius:0 4px 4px 0;min-width:2px;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.val{font:600 13px var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.val.na{color:var(--ink-3);font-weight:400}
+.empty{color:var(--ink-3);padding:18px 6px;font-size:14px}
+.more{margin-top:12px}
+@media (max-width:620px){.rows li{grid-template-columns:26px 1fr;}.rows .track{grid-column:2}}
+
+/* practices */
+.practices{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.practice{padding:22px 20px}
+.practice .num{font:700 12px/1 var(--mono);letter-spacing:.08em;color:var(--accent)}
+.practice h3{font-size:19px;margin:12px 0 8px}
+.practice p{color:var(--ink-2);font-size:14.5px;margin:0;line-height:1.55}
+@media (max-width:980px){.practices{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.practices{grid-template-columns:1fr}}
+
+/* caveat + data */
+.caveat{margin-top:16px;padding:18px 20px;border-left:3px solid var(--accent)}
+.caveat b{display:block;margin-bottom:4px}
+.caveat p{margin:0;color:var(--ink-2);font-size:14.5px}
+.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.source{padding:20px 20px 18px;display:flex;flex-direction:column}
+.source .k{font:700 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.source h3{font-size:19px;margin:10px 0 6px}
+.source p{color:var(--ink-2);font-size:14px;margin:0 0 12px;line-height:1.5}
+.source a{margin-top:auto;font-size:13.5px}
+@media (max-width:900px){.sources{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.sources{grid-template-columns:1fr}}
+.star{margin-top:16px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(152,135,239,.16),rgba(231,102,36,.06)),var(--surface);border-color:rgba(169,156,246,.28)}
+.star h3{margin:0 0 4px}
+.star p{margin:0;color:var(--ink-2)}
+
+footer{margin-top:96px;border-top:1px solid var(--line);padding:36px 0 48px;color:var(--ink-3);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:var(--ink-2)}
+footer p{margin:0 0 6px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- reusable icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.8 8.2l2.1 2.1 4.3-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-half" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 .75a7.25 7.25 0 010 14.5z" fill="currentColor"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 16 16"><path d="M2 13.5h12M4 11V7.5M7 11V4M10 11V6M13 11V2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5C6 12.5 5.2 10.3 5.2 8S6 3.5 8 1.5z" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-wall" viewBox="0 0 16 16"><rect x="1.5" y="3" width="13" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 6.3h13M1.5 9.7h13M6 3v3.3M10.5 6.3v3.4M6 9.7V13" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-fence" viewBox="0 0 16 16"><path d="M3 14V4l1.5-2L6 4v10M10 14V4l1.5-2L13 4v10M1.5 7h13M1.5 11h13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 16 16"><path d="M6.2 2.2l4.2 4.2M4.4 4l4.2 4.2M5.3 3.1l2.8-.7 3.6 3.6-.7 2.8M8.6 7.3L14 12.7M2 14h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Who Is Counted in AI Adoption, back to top">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x=".8" y=".8" width="24.4" height="24.4" rx="7" fill="none" stroke="#a99cf6" stroke-width="1.4" opacity=".6"/><path d="M9.5 6v14" stroke="#a99cf6" stroke-width="2.2" stroke-linecap="round"/><path d="M16.5 6v14" stroke="#e76624" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.6 2.6"/></svg>
+      <span>Who Is Counted in AI Adoption?</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#findings">Findings</a>
+      <a href="#borders">Borders</a>
+      <a href="#between">Evidence</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#explore">Explore</a>
+      <a href="#data">Data</a>
+    </nav>
+    <a class="gh-btn js-repo" href="https://github.com/zhicongchen/tor-ai-divide"><svg width="16" height="16" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">
+        <span class="pill"><span class="dot" aria-hidden="true"></span><b>Research project</b> · Tor bridges × generative AI</span>
+      </div>
+      <h1>Who Is <em>Counted</em> in AI Adoption?</h1>
+      <p class="subtitle">Censorship, circumvention, and vendor geofencing in generative AI usage</p>
+      <p class="lede">Global access to generative AI is fragmenting along three lines: states block services, vendors geofence them, and regulators suspend them. Linking Tor bridge usage to two AI traces, a third-party gateway (WildChat) and a first-party vendor index (the Anthropic Economic Index), this study asks how that fragmentation shapes the evidence on who uses AI. Vendor statistics cannot see the regions vendors do not serve, and those regions are anything but random.</p>
+      <div class="cta">
+        <a class="btn primary" href="#findings"><svg width="17" height="17" aria-hidden="true"><use href="#i-chart"/></svg>Key findings</a>
+        <a class="btn" href="#explore"><svg width="17" height="17" aria-hidden="true"><use href="#i-globe"/></svg>Explore countries</a>
+        <a class="btn js-repo" href="https://github.com/zhicongchen/tor-ai-divide"><svg width="17" height="17" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+      </div>
+      <div class="share" aria-label="Share this page">
+        <span>Share:</span>
+        <a id="share-x" href="https://x.com/intent/post" target="_blank" rel="noopener">X / Twitter</a>
+        <a id="share-li" href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener">LinkedIn</a>
+        <a id="share-bs" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Bluesky</a>
+        <button type="button" id="share-copy">Copy link</button>
+      </div>
+    </div>
+
+    <figure class="borders" aria-label="Diagram: how access regimes shape what each AI trace can observe">
+      <svg viewBox="0 0 460 440" role="img" aria-labelledby="borders-title">
+        <title id="borders-title">Open regions reach the official AI service directly. Vendor-geofenced regions are stopped at the vendor geofence and reach a third-party gateway instead. China Mainland is stopped by both a state firewall and the vendor geofence, and reaches the gateway only where its host is not blocked.</title>
+        <text class="hd" x="85" y="18" text-anchor="middle">ACCESS REGIME</text>
+        <text class="hd" x="375" y="18" text-anchor="middle">OBSERVED AI TRACE</text>
+        <!-- borders -->
+        <line x1="256" y1="44" x2="256" y2="200" stroke="#e5484d" stroke-width="2.4" stroke-dasharray="6 5"/>
+        <text x="256" y="36" text-anchor="middle" fill="#ef8a8d" font-family="'Quattrocento Sans',sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">VENDOR GEOFENCE</text>
+        <line x1="208" y1="320" x2="208" y2="372" stroke="#e5484d" stroke-width="3"/>
+        <text x="200" y="314" text-anchor="end" fill="#ef8a8d" font-family="'Quattrocento Sans',sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">STATE FIREWALL</text>
+        <!-- paths -->
+        <path class="flow ok" d="M172 88 C 220 88, 240 118, 288 118"/>
+        <path class="stop" d="M172 210 C 205 205, 230 172, 250 160"/>
+        <path d="M249 154l10 10M259 154l-10 10" stroke="#e5484d" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="flow alt" d="M172 228 C 225 236, 238 300, 288 302"/>
+        <path class="stop" d="M172 340 L 202 340"/>
+        <path d="M197 335l10 10M207 335l-10 10" stroke="#e5484d" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="flow alt" d="M172 360 C 205 410, 250 405, 288 330"/>
+        <!-- nodes -->
+        <g class="nd"><rect x="4" y="54" width="168" height="68" rx="12"/><text class="t1" x="88" y="83" text-anchor="middle">Open region</text><text class="t2" x="88" y="102" text-anchor="middle">e.g., United States, EU</text></g>
+        <g class="nd"><rect x="4" y="185" width="168" height="68" rx="12"/><text class="t1" x="88" y="214" text-anchor="middle">Vendor-geofenced</text><text class="t2" x="88" y="233" text-anchor="middle">e.g., Hong Kong SAR, Russia</text></g>
+        <g class="nd"><rect x="4" y="316" width="168" height="68" rx="12"/><text class="t1" x="88" y="345" text-anchor="middle">State-blocked + geofenced</text><text class="t2" x="88" y="364" text-anchor="middle">China Mainland</text></g>
+        <g class="nd official"><rect x="288" y="80" width="168" height="76" rx="12"/><text class="t1" x="372" y="111" text-anchor="middle">Official AI service</text><text class="t2" x="372" y="131" text-anchor="middle" fill="#7fb6f3">seen by vendor index</text></g>
+        <g class="nd gateway"><rect x="288" y="278" width="168" height="76" rx="12"/><text class="t1" x="372" y="309" text-anchor="middle">Third-party gateway</text><text class="t2" x="372" y="329" text-anchor="middle" fill="#f09a6c">seen by gateway corpus</text></g>
+        <!-- legend -->
+        <g font-family="'Quattrocento Sans',sans-serif" font-size="11.5" fill="#a9a5b8">
+          <path class="flow ok" d="M20 426h30"/><text x="58" y="430">direct</text>
+          <path class="flow alt" d="M120 426h30"/><text x="158" y="430">route around a border</text>
+          <path d="M318 421l10 10M328 421l-10 10" stroke="#e5484d" stroke-width="2.2" stroke-linecap="round"/><text x="336" y="430">blocked</text>
+        </g>
+      </svg>
+      <figcaption class="borders-cap">Two borders, drawn by two kinds of actors.<br>Each AI trace sees only what gets through.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><div class="n">837,989</div><div class="l">WildChat conversations, April 2023 – April 2024</div></div>
+      <div class="stat" role="listitem"><div class="n">121</div><div class="l">countries in the Anthropic Economic Index, April – May 2026</div></div>
+      <div class="stat" role="listitem"><div class="n">13</div><div class="l">regions where Claude is not offered, and so never counted</div></div>
+      <div class="stat" role="listitem"><div class="n" id="stat-wc">34.3%</div><div class="l">of country-attributed WildChat conversations come from those regions</div></div>
+      <div class="stat" role="listitem"><div class="n" id="stat-br">58.5%</div><div class="l">of the world’s Tor bridge users live in them</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= QUESTION ================= -->
+<section id="question" aria-labelledby="q-h">
+  <div class="wrap">
+    <div class="question">
+      <div class="prose reveal">
+        <div class="kicker">The question</div>
+        <h2 id="q-h">What does a fragmented Web do to the <em>evidence</em>?</h2>
+        <p>Much of what we know about who uses AI comes from <strong>platform traces</strong>: indices published by vendors, and conversation logs collected through free gateways. Each trace records only the users who can reach the service that produces it. Where access is blocked, the users who still appear have usually worked around the block.</p>
+        <p>Censorship and geofencing therefore shape both <strong>who uses AI</strong> and <strong>who is counted</strong> as using it. A user in China Mainland faces two borders at once, one drawn by the state and one by the vendor. In Hong Kong SAR and Russia, the state does not block ChatGPT, but OpenAI has never served either, so users there face a vendor border alone.</p>
+        <p>We study this through <strong>Tor bridges</strong>: unlisted entry points to the Tor network, built for places where ordinary Tor access is blocked. Country-level bridge usage, published by Tor Metrics, is a public, long-running measure of circumvention.</p>
+      </div>
+      <div class="card rq reveal">
+        <div class="label">Research questions</div>
+        <ol>
+          <li>Between countries, does bridge usage predict AI use even where AI is freely available?</li>
+          <li>Within countries, does bridge usage track activity on an AI gateway, and is the link concentrated where the AI service itself is censored?</li>
+          <li>How do access restrictions shape which populations first-party and third-party AI traces can observe?</li>
+        </ol>
+        <div class="dual">
+          <div><b>Censorship-specific</b><span>People use circumvention tools to reach blocked AI. The link should concentrate where AI is blocked.</span></div>
+          <div><b>Circumvention capacity</b><span>Bridge users mark a skilled, connected population that adopts new services early. The link appears even where AI is open.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINDINGS ================= -->
+<section id="findings" aria-labelledby="f-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Key findings</div>
+      <h2 id="f-h">Vendors now draw Web borders alongside states</h2>
+      <p>A between-country cross-section for both AI traces on the same countries, and a within-country panel of 1,098 country-months (102 countries) for WildChat, with country and month fixed effects.</p>
+    </div>
+    <div class="findings">
+      <article class="card finding reveal">
+        <div class="num">01</div>
+        <h3>Bridges predict AI use even where AI is open</h3>
+        <p>Across the 118 countries where Claude is offered and published, bridge usage strongly predicts Claude usage per capita. Claude is blocked in none of them, so the gradient cannot come from circumventing a block. Circumvention metrics mix censorship demand with general digital capacity.</p>
+        <div class="chips"><span class="chip">Correlation <b>r = 0.86</b></span><span class="chip">Adjusted <b>b = 0.34</b>, 95% CI [0.25, 0.44]</span></div>
+      </article>
+      <article class="card finding reveal">
+        <div class="num">02</div>
+        <h3>Within countries, the link is weak</h3>
+        <p>Months with more bridge users do not clearly have more WildChat activity, overall or in repressive countries. China Mainland, the only state block of ChatGPT, shows a steeper slope than regions excluded by OpenAI alone, but it rests on one country and is exploratory.</p>
+        <div class="chips"><span class="chip">Bridge slope <b>0.38</b> (SE 0.34)</span><span class="chip"><i style="background:var(--CN)"></i>China permutation <b>rank 28 / 102</b></span></div>
+      </article>
+      <article class="card finding reveal">
+        <div class="num">03</div>
+        <h3>Vendor indices are blind to excluded regions</h3>
+        <p>None of the 13 regions where Anthropic withholds Claude can appear in its index. Twelve of them show up in WildChat, where they make up a third of country-attributed conversations. They also host most of the world’s Tor bridge users.</p>
+        <div class="chips"><span class="chip"><i style="background:var(--UNS)"></i>WildChat share <b>34.3%</b></span><span class="chip"><i style="background:var(--UNS)"></i>Bridge-user share <b>58.5%</b></span></div>
+      </article>
+      <article class="card finding reveal">
+        <div class="num">04</div>
+        <h3>What goes missing is mostly not in English</h3>
+        <p>63% of WildChat conversations from Claude-unsupported regions are in a language other than English, against 33% in supported countries. Chinese alone makes up 30%. A vendor index that cannot see these regions loses much of the world’s non-English AI use.</p>
+        <div class="chips"><span class="chip">Non-English, unsupported <b>63%</b></span><span class="chip">Non-English, supported <b>33%</b></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BORDERS ================= -->
+<section id="borders" aria-labelledby="b-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Three kinds of border</div>
+      <h2 id="b-h">Not every restriction is censorship</h2>
+      <p>We code AI access restrictions by actor and mechanism, because they mean different things for circumvention. Pooling them into one “blocked” indicator hides those differences.</p>
+    </div>
+    <div class="regimes">
+      <div class="card regime reveal">
+        <div class="step"><svg width="15" height="15" aria-hidden="true"><use href="#i-wall"/></svg>State block</div>
+        <h3>The state censors the service</h3>
+        <p class="what">Using the service becomes an act of circumvention. Resisted with tools that hide traffic from the state: VPNs, Tor, bridges.</p>
+        <div class="topics"><span>China Mainland · from 2023-03-02</span></div>
+        <div class="src"><b>Actor:</b> Great Firewall</div>
+      </div>
+      <div class="card regime core reveal">
+        <div class="step"><svg width="15" height="15" aria-hidden="true"><use href="#i-fence"/></svg>Vendor geofence</div>
+        <h3>The vendor declines to serve</h3>
+        <p class="what">Users are ineligible whether or not their state allows access. Resisted with tools that hide location from the vendor: foreign exits, resold accounts, third-party gateways.</p>
+        <div class="topics"><span>OpenAI · 10 regions since launch</span><span>Enforcement · from 2024-07-09</span><span>Anthropic · 13 regions</span></div>
+        <div class="src"><b>Actors:</b> OpenAI and Anthropic supported-region policies</div>
+      </div>
+      <div class="card regime reveal">
+        <div class="step"><svg width="15" height="15" aria-hidden="true"><use href="#i-gavel"/></svg>Regulatory suspension</div>
+        <h3>A regulator pauses it</h3>
+        <p class="what">Brief and with a clear end date, so little circumvention is expected. Coded for completeness; WildChat has no period before it, so it is not analyzed.</p>
+        <div class="topics"><span>Italy · 2023-03-31 to 04-28</span></div>
+        <div class="src"><b>Actor:</b> Italian data protection authority</div>
+      </div>
+    </div>
+    <div class="method">
+      <div class="card reveal"><b>OpenAI-excluded (10)</b><span>China Mainland, Hong Kong SAR, Macao SAR, Russia, Iran, North Korea, Belarus, Cuba, Syria, Venezuela.</span></div>
+      <div class="card reveal"><b>Anthropic-excluded (13)</b><span>The same ten, plus Afghanistan, Myanmar and Yemen.</span></div>
+      <div class="card reveal"><b>Vendor border alone</b><span>In Hong Kong SAR, Macao SAR and Russia the state does not block ChatGPT. These are the cleanest cases of vendor exclusion.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BETWEEN ================= -->
+<section id="between" aria-labelledby="bt-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Between countries</div>
+      <h2 id="bt-h">Where AI is open, bridges still predict its use</h2>
+      <p>Each dot is a country. Switch between the two AI traces, and hover a dot to read its values. Lines are least-squares fits on the log scales shown.</p>
+    </div>
+    <div class="card scatter-card reveal">
+      <div class="scatter-top">
+        <div>
+          <h3 id="sc-title">Claude usage vs. Tor bridge users</h3>
+          <p class="sub" id="sc-sub"></p>
+        </div>
+        <div class="seg" role="group" aria-label="AI trace" id="sc-seg">
+          <button type="button" data-v="aui" aria-pressed="true">Claude (AEI, 2026)</button>
+          <button type="button" data-v="wc" aria-pressed="false">WildChat (2023–24)</button>
+        </div>
+      </div>
+      <div class="legend" id="sc-legend"></div>
+      <div class="chart" id="sc"></div>
+      <div class="readout" id="sc-readout"></div>
+    </div>
+    <p class="small note">Bridge users are mean daily users per million population, from Tor Metrics, measured over the same window as each AI trace (the two bridge measures correlate at r = 0.97). The AUI is a country’s share of Claude.ai usage divided by its share of the world’s working-age population (1.0 = proportional use). In the regression, a one-unit increase in log bridge users per million goes with 41% higher Claude use per capita, holding repression, Internet penetration and population constant. Bridge usage predicts WildChat activity about three times as steeply, and still does after controlling for Claude use.</p>
+    <div class="card caveat reveal">
+      <b>The composition of Claude use points the same way</b>
+      <p>In higher-bridge countries, a larger share of Claude use is personal (+3.7 percentage points per log unit) and a smaller share is coursework (−3.7 pp), with no difference in work use. Cybersecurity requests rise with repression, not with bridge usage. Higher-bridge countries look like more mature AI markets, not like markets with a distinct need for circumvention.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WITHIN ================= -->
+<section id="within" aria-labelledby="w-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Within countries</div>
+      <h2 id="w-h">Only China Mainland moves together</h2>
+      <p>Monthly WildChat conversations and Tor bridge users, April 2023 – April 2024, each log-transformed and standardized within country. Move along a chart, or focus it and use the arrow keys, to read the raw counts.</p>
+    </div>
+    <div class="shared-legend reveal" id="tr-legend"></div>
+    <div class="trend-grid" id="tr-grid"></div>
+    <p class="small note">r is the within-country correlation before month fixed effects. In the panel model, the bridge slope is 1.72 log points steeper in China Mainland after the Great Firewall block, but with one treated country this is a hypothesis, not an estimate of the effect of censorship: assigning the same shift to each of the 102 panel countries in turn, China Mainland ranks 28th (permutation p = 0.27). A user who reaches WildChat over Tor arrives from a foreign exit, so the co-movement cannot be Tor traffic entering the gateway.</p>
+  </div>
+</section>
+
+<!-- ================= MECHANISMS ================= -->
+<section id="mechanisms" aria-labelledby="me-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Mechanisms</div>
+      <h2 id="me-h">What each test says</h2>
+      <p>The two mechanisms make opposite predictions. The evidence favours capacity between countries, and finds a censorship-specific pattern only where the state itself blocked the service.</p>
+    </div>
+    <div class="card mech reveal">
+      <table>
+        <thead><tr><th>Test</th><th>Prediction</th><th>Finding</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="3">Between countries</td></tr>
+          <tr><td>Bridges → Claude use, where Claude is open</td><td>Capacity: positive. Censorship: none.</td><td><span class="verdict yes"><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Strong positive</span> supports capacity</td></tr>
+          <tr><td>Bridges × repression</td><td>Capacity: positive in repressive settings.</td><td><span class="verdict no"><svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg>Null</span></td></tr>
+          <tr><td>Bridges → WildChat, given Claude use</td><td>Gateways attract users facing access barriers.</td><td><span class="verdict yes"><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Positive</span> about two thirds of the gradient is WildChat-specific</td></tr>
+          <tr class="grp"><td colspan="3">Within countries (WildChat panel)</td></tr>
+          <tr><td>Bridges → WildChat</td><td>Capacity: positive.</td><td><span class="verdict no"><svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg>Imprecise</span> 0.38 (SE 0.34)</td></tr>
+          <tr><td>Bridges × repression</td><td>Capacity: positive.</td><td><span class="verdict no"><svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg>Null</span></td></tr>
+          <tr><td>Bridges × state block</td><td>Censorship: positive.</td><td><span class="verdict mid"><svg width="16" height="16" aria-hidden="true"><use href="#i-half"/></svg>Positive, China only</span> exploratory</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COVERAGE ================= -->
+<section id="coverage" aria-labelledby="cv-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Who gets counted</div>
+      <h2 id="cv-h">A double erasure: denied service, then left out of the data</h2>
+      <p>A vendor index counts only users in regions where the vendor operates. Because it reports usage per capita, an excluded country can look like a non-adopter. The exclusion is large, and it falls where circumvention is most common.</p>
+    </div>
+    <div class="cover">
+      <div class="card share-bar reveal">
+        <h3>Claude-supported vs. Claude-unsupported regions, in each record</h3>
+        <p class="sub">Countries and territories with World Bank population data (197).</p>
+        <div id="cover-rows"></div>
+        <div class="stack-legend" id="cover-legend"></div>
+      </div>
+      <div class="chart-grid">
+        <div class="card chart-card reveal">
+          <h3>Language of WildChat conversations</h3>
+          <p class="sub">Conversation-weighted shares, by Claude access and for the largest sources.</p>
+          <div class="legend" id="lang-legend"></div>
+          <ul class="lang" id="lang"></ul>
+        </div>
+        <div class="card chart-card reveal">
+          <h3>A moving target</h3>
+          <p class="sub">Share of WildChat conversations from Claude-unsupported regions, by month.</p>
+          <div class="chart" id="share-chart"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPLORE ================= -->
+<section id="explore" aria-labelledby="e-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Around the world</div>
+      <h2 id="e-h">Every country, in both records</h2>
+      <p>Hong Kong SAR has the highest WildChat activity per capita of any large source, and Russia is its second-largest source overall. Neither appears in the vendor index.</p>
+    </div>
+    <div class="card explorer reveal">
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Metric" id="metric-seg">
+          <button type="button" data-m="wc" aria-pressed="true">WildChat conversations</button>
+          <button type="button" data-m="wcpm" aria-pressed="false">WildChat per million</button>
+          <button type="button" data-m="b26" aria-pressed="false">Bridge users per million</button>
+          <button type="button" data-m="aui" aria-pressed="false">Claude usage index</button>
+        </div>
+        <div class="seg" role="group" aria-label="Claude access" id="access-seg">
+          <button type="button" data-a="all" aria-pressed="true">All</button>
+          <button type="button" data-a="0" aria-pressed="false"><i style="background:var(--SUP)"></i>Supported</button>
+          <button type="button" data-a="1" aria-pressed="false"><i style="background:var(--UNS)"></i>Unsupported</button>
+        </div>
+        <label class="search"><span class="sr-only">Search countries</span>
+          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Search a country…" autocomplete="off">
+        </label>
+      </div>
+      <div class="ex-meta"><span id="ex-count"></span><span id="ex-note"></span></div>
+      <ol class="rows" id="rows"></ol>
+      <button type="button" class="btn more" id="more">Show all</button>
+    </div>
+    <p class="small note">WildChat: conversations April 2023 – April 2024, located by the requester’s network address. Bridge users: mean daily Tor Metrics estimates for April – May 2026, per million population. Claude usage index (AUI): April – May 2026; “not offered” marks regions outside Anthropic’s supported-regions policy, and “not published” marks supported countries below the index’s privacy and sample-size thresholds.</p>
+  </div>
+</section>
+
+<!-- ================= IMPLICATIONS ================= -->
+<section id="implications" aria-labelledby="i-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Towards equitable measurement</div>
+      <h2 id="i-h">Separate lack of access from lack of adoption</h2>
+      <p>Rankings built on vendor statistics mix low adoption with exclusion by policy. Russia, China Mainland and Hong Kong SAR are highly connected societies with large technical workforces, not laggards. Low adoption calls for infrastructure and skills; exclusion calls for attention to the geopolitics of AI supply.</p>
+    </div>
+    <div class="practices">
+      <div class="card practice reveal"><div class="num">01</div><h3>Disclose policy exclusions</h3><p>Vendors publishing usage indices can state which regions are excluded by policy, so “not published” and “not served” can be told apart.</p></div>
+      <div class="card practice reveal"><div class="num">02</div><h3>Flag circumvention in aggregate</h3><p>Gateway curators can document how network-location geography interacts with VPN and Tor exits, in aggregate only.</p></div>
+      <div class="card practice reveal"><div class="num">03</div><h3>Model access regimes</h3><p>Researchers can model access regimes directly, rather than treat missing countries as having low adoption.</p></div>
+      <div class="card practice reveal"><div class="num">04</div><h3>Triangulate against a registry</h3><p>A shared, versioned registry of AI-service availability by state, vendor and regulator would make cross-trace comparisons reproducible.</p></div>
+    </div>
+    <div class="card caveat reveal">
+      <b>Read with care</b>
+      <p>These are country-level associations; they do not show that the people who use bridges are the people who use AI. WildChat is one gateway’s view, and Tor bridges are one circumvention tool among many (China Mainland has about 2 bridge users per million). WildChat begins after the China block and ends before OpenAI’s July 2024 enforcement step, so no before-and-after design is possible yet. The AEI window is two years after WildChat’s.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DATA ================= -->
+<section id="data" aria-labelledby="d-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Data</div>
+      <h2 id="d-h">Built entirely on public, aggregate data</h2>
+      <p>We use only WildChat’s country, timestamp, language and turn-count fields: no conversation content, hashed IP addresses or other identifiers.</p>
+    </div>
+    <div class="sources">
+      <div class="card source reveal"><div class="k">Circumvention</div><h3>Tor Metrics</h3><p>Daily bridge-user estimates by country, from directory requests to bridges.</p><a href="https://metrics.torproject.org/">metrics.torproject.org</a></div>
+      <div class="card source reveal"><div class="k">Third-party AI trace</div><h3>WildChat-1M</h3><p>Conversations from a free, account-free gateway to OpenAI’s GPT-3.5 and GPT-4, released with users’ consent.</p><a href="https://huggingface.co/datasets/allenai/WildChat-1M">huggingface.co/datasets/allenai/WildChat-1M</a></div>
+      <div class="card source reveal"><div class="k">First-party AI trace</div><h3>Anthropic Economic Index</h3><p>Claude.ai usage by country and month, release of 2026-06-26.</p><a href="https://www.anthropic.com/economic-index">anthropic.com/economic-index</a></div>
+      <div class="card source reveal"><div class="k">Repression</div><h3>Freedom House</h3><p><i>Freedom in the World</i> total scores, standardized and reversed.</p><a href="https://freedomhouse.org/report/freedom-world">freedomhouse.org</a></div>
+      <div class="card source reveal"><div class="k">Controls</div><h3>World Bank WDI</h3><p>Internet penetration, population and income group.</p><a href="https://databank.worldbank.org/source/world-development-indicators">databank.worldbank.org</a></div>
+      <div class="card source reveal"><div class="k">Access restrictions</div><h3>Hand-coded events</h3><p>State blocks, vendor exclusions and regulatory suspensions, coded by actor and mechanism from public records.</p><a class="js-repo" href="https://github.com/zhicongchen/tor-ai-divide">See the repository</a></div>
+    </div>
+    <div class="card star reveal">
+      <div>
+        <h3>Follow the project</h3>
+        <p>Star the repository to follow updates and help other researchers find this work.</p>
+      </div>
+      <a class="btn primary js-repo" href="https://github.com/zhicongchen/tor-ai-divide"><svg width="17" height="17" aria-hidden="true"><use href="#i-gh"/></svg>Star on GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b style="color:var(--ink)">Who Is Counted in AI Adoption?</b></p>
+      <p>Censorship, circumvention, and vendor geofencing in generative AI usage</p>
+    </div>
+    <div>
+      <p><a class="js-repo" href="https://github.com/zhicongchen/tor-ai-divide">GitHub</a> · <a href="https://zhicongchen.github.io/">Zhicong Chen</a> · <a href="https://zhicongchen.github.io/seeking-anonymity-on-the-internet/">Seeking Anonymity on the Internet</a></p>
+      <p>A page about being seen that respects your privacy: no cookies, trackers or third-party scripts.</p>
+    </div>
+  </div>
+</footer>
+
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+
+<script type="application/json" id="study-data">{"countries":[{"c":"ad","n":"Andorra","b26":99.7,"bwc":86.1,"bu":8.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"ae","n":"United Arab Emirates","b26":40.1,"bwc":32.8,"bu":440.0,"aui":2.79,"wc":1645,"wcpm":149.7,"un":0,"pub":1,"fh":"NF"},{"c":"af","n":"Afghanistan","b26":0.9,"bwc":0.3,"bu":38.0,"aui":null,"wc":449,"wcpm":10.5,"un":1,"pub":0,"fh":"NF"},{"c":"ag","n":"Antigua and Barbuda","b26":27.6,"bwc":17.1,"bu":3.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"al","n":"Albania","b26":39.7,"bwc":16.6,"bu":94.0,"aui":0.93,"wc":156,"wcpm":65.6,"un":0,"pub":1,"fh":"PF"},{"c":"am","n":"Armenia","b26":35.7,"bwc":16.3,"bu":108.0,"aui":0.94,"wc":294,"wcpm":96.9,"un":0,"pub":1,"fh":"PF"},{"c":"ao","n":"Angola","b26":0.8,"bwc":0.5,"bu":31.0,"aui":0.09,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"NF"},{"c":"ar","n":"Argentina","b26":7.0,"bwc":4.5,"bu":322.0,"aui":1.41,"wc":3099,"wcpm":67.8,"un":0,"pub":1,"fh":"F"},{"c":"at","n":"Austria","b26":60.6,"bwc":40.8,"bu":557.0,"aui":2.63,"wc":940,"wcpm":102.4,"un":0,"pub":1,"fh":"F"},{"c":"au","n":"Australia","b26":52.1,"bwc":35.5,"bu":1416.0,"aui":6.12,"wc":7834,"wcpm":288.0,"un":0,"pub":1,"fh":"F"},{"c":"az","n":"Azerbaijan","b26":12.5,"bwc":4.1,"bu":128.0,"aui":0.4,"wc":338,"wcpm":33.1,"un":0,"pub":1,"fh":"NF"},{"c":"ba","n":"Bosnia and Herzegovina","b26":10.2,"bwc":8.0,"bu":32.0,"aui":0.63,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"PF"},{"c":"bb","n":"Barbados","b26":38.9,"bwc":26.0,"bu":11.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":null},{"c":"bd","n":"Bangladesh","b26":1.6,"bwc":1.0,"bu":270.0,"aui":0.11,"wc":963,"wcpm":5.5,"un":0,"pub":1,"fh":"PF"},{"c":"be","n":"Belgium","b26":37.9,"bwc":23.2,"bu":450.0,"aui":3.52,"wc":2342,"wcpm":197.5,"un":0,"pub":1,"fh":"F"},{"c":"bf","n":"Burkina Faso","b26":0.7,"bwc":0.7,"bu":15.0,"aui":0.14,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"NF"},{"c":"bg","n":"Bulgaria","b26":47.0,"bwc":27.0,"bu":303.0,"aui":1.32,"wc":1149,"wcpm":178.4,"un":0,"pub":1,"fh":"F"},{"c":"bh","n":"Bahrain","b26":18.5,"bwc":11.2,"bu":29.0,"aui":1.41,"wc":230,"wcpm":144.8,"un":0,"pub":1,"fh":"NF"},{"c":"bi","n":"Burundi","b26":0.3,"bwc":0.3,"bu":4.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"bj","n":"Benin","b26":1.1,"bwc":0.7,"bu":16.0,"aui":0.37,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"PF"},{"c":"bn","n":"Brunei","b26":12.5,"bwc":8.5,"bu":6.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"bo","n":"Bolivia","b26":3.7,"bwc":3.2,"bu":46.0,"aui":0.53,"wc":343,"wcpm":27.6,"un":0,"pub":1,"fh":"PF"},{"c":"br","n":"Brazil","b26":6.3,"bwc":4.8,"bu":1337.0,"aui":0.91,"wc":11604,"wcpm":54.7,"un":0,"pub":1,"fh":"F"},{"c":"bs","n":"Bahamas","b26":30.8,"bwc":22.3,"bu":12.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"bt","n":"Bhutan","b26":5.2,"bwc":2.3,"bu":4.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"bw","n":"Botswana","b26":2.9,"bwc":3.7,"bu":7.0,"aui":0.52,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"F"},{"c":"by","n":"Belarus","b26":81.2,"bwc":66.4,"bu":742.0,"aui":null,"wc":4637,"wcpm":507.7,"un":1,"pub":0,"fh":"NF"},{"c":"bz","n":"Belize","b26":18.7,"bwc":6.8,"bu":8.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"ca","n":"Canada","b26":39.9,"bwc":30.2,"bu":1647.0,"aui":4.39,"wc":16157,"wcpm":391.3,"un":0,"pub":1,"fh":"F"},{"c":"cd","n":"DR Congo","b26":0.2,"bwc":0.1,"bu":17.0,"aui":null,"wc":9867,"wcpm":90.3,"un":0,"pub":0,"fh":"NF"},{"c":"cf","n":"Central African Republic","b26":0.1,"bwc":0.2,"bu":0.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"cg","n":"Congo","b26":1.5,"bwc":1.1,"bu":9.0,"aui":0.24,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"NF"},{"c":"ch","n":"Switzerland","b26":105.6,"bwc":58.3,"bu":951.0,"aui":4.88,"wc":1357,"wcpm":150.7,"un":0,"pub":1,"fh":"F"},{"c":"ci","n":"Ivory Coast","b26":1.2,"bwc":1.1,"bu":40.0,"aui":0.29,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"PF"},{"c":"cl","n":"Chile","b26":8.6,"bwc":6.8,"bu":171.0,"aui":1.78,"wc":913,"wcpm":46.2,"un":0,"pub":1,"fh":"F"},{"c":"cm","n":"Cameroon","b26":2.1,"bwc":1.3,"bu":62.0,"aui":0.34,"wc":631,"wcpm":21.7,"un":0,"pub":1,"fh":"NF"},{"c":"cn","n":"China Mainland","b26":1.7,"bwc":2.1,"bu":2374.0,"aui":null,"wc":100606,"wcpm":71.4,"un":1,"pub":0,"fh":"NF"},{"c":"co","n":"Colombia","b26":4.1,"bwc":3.0,"bu":215.0,"aui":1.14,"wc":1725,"wcpm":32.6,"un":0,"pub":1,"fh":"F"},{"c":"cr","n":"Costa Rica","b26":8.1,"bwc":7.1,"bu":41.0,"aui":1.56,"wc":248,"wcpm":48.3,"un":0,"pub":1,"fh":"F"},{"c":"cu","n":"Cuba","b26":2.0,"bwc":2.0,"bu":21.0,"aui":null,"wc":950,"wcpm":86.5,"un":1,"pub":0,"fh":"NF"},{"c":"cv","n":"Cabo Verde","b26":11.2,"bwc":5.3,"bu":6.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"cy","n":"Cyprus","b26":47.6,"bwc":26.1,"bu":65.0,"aui":3.0,"wc":99,"wcpm":72.9,"un":0,"pub":1,"fh":"F"},{"c":"cz","n":"Czechia","b26":39.3,"bwc":30.7,"bu":429.0,"aui":1.88,"wc":959,"wcpm":87.9,"un":0,"pub":1,"fh":"F"},{"c":"de","n":"Germany","b26":74.4,"bwc":51.3,"bu":6215.0,"aui":2.38,"wc":28746,"wcpm":344.2,"un":0,"pub":1,"fh":"F"},{"c":"dj","n":"Djibouti","b26":3.2,"bwc":2.3,"bu":4.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"dk","n":"Denmark","b26":43.2,"bwc":33.4,"bu":258.0,"aui":3.47,"wc":1186,"wcpm":198.4,"un":0,"pub":1,"fh":"F"},{"c":"dm","n":"Dominica","b26":12.0,"bwc":8.7,"bu":1.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":null},{"c":"do","n":"Dominican Republic","b26":3.6,"bwc":3.6,"bu":42.0,"aui":0.67,"wc":161,"wcpm":14.1,"un":0,"pub":1,"fh":"PF"},{"c":"dz","n":"Algeria","b26":3.3,"bwc":3.4,"bu":155.0,"aui":0.48,"wc":4159,"wcpm":88.8,"un":0,"pub":1,"fh":"NF"},{"c":"ec","n":"Ecuador","b26":4.9,"bwc":2.7,"bu":88.0,"aui":0.47,"wc":884,"wcpm":48.7,"un":0,"pub":1,"fh":"PF"},{"c":"ee","n":"Estonia","b26":248.9,"bwc":51.7,"bu":342.0,"aui":3.28,"wc":2899,"wcpm":2112.4,"un":0,"pub":1,"fh":"F"},{"c":"eg","n":"Egypt","b26":5.1,"bwc":8.5,"bu":594.0,"aui":0.33,"wc":14208,"wcpm":121.9,"un":0,"pub":1,"fh":"NF"},{"c":"er","n":"Eritrea","b26":1.0,"bwc":0.0,"bu":4.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"es","n":"Spain","b26":31.3,"bwc":20.7,"bu":1528.0,"aui":2.56,"wc":5779,"wcpm":118.3,"un":0,"pub":1,"fh":"F"},{"c":"et","n":"Ethiopia","b26":0.4,"bwc":0.3,"bu":53.0,"aui":null,"wc":1576,"wcpm":11.9,"un":0,"pub":0,"fh":"NF"},{"c":"fi","n":"Finland","b26":154.8,"bwc":64.7,"bu":870.0,"aui":2.29,"wc":1588,"wcpm":282.6,"un":0,"pub":1,"fh":"F"},{"c":"fj","n":"Fiji","b26":7.7,"bwc":2.7,"bu":7.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"PF"},{"c":"fm","n":"Micronesia","b26":13.4,"bwc":8.3,"bu":2.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"fr","n":"France","b26":41.5,"bwc":44.3,"bu":2846.0,"aui":3.92,"wc":25799,"wcpm":376.3,"un":0,"pub":1,"fh":"F"},{"c":"ga","n":"Gabon","b26":34.0,"bwc":4.3,"bu":86.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"gb","n":"United Kingdom","b26":58.7,"bwc":38.3,"bu":4067.0,"aui":3.38,"wc":30626,"wcpm":442.4,"un":0,"pub":1,"fh":"F"},{"c":"gd","n":"Grenada","b26":11.0,"bwc":6.7,"bu":1.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":null},{"c":"ge","n":"Georgia","b26":59.6,"bwc":33.8,"bu":221.0,"aui":1.76,"wc":498,"wcpm":134.6,"un":0,"pub":1,"fh":"PF"},{"c":"gh","n":"Ghana","b26":2.7,"bwc":3.4,"bu":92.0,"aui":0.39,"wc":266,"wcpm":7.7,"un":0,"pub":1,"fh":"F"},{"c":"gm","n":"Gambia","b26":1.7,"bwc":1.3,"bu":5.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"PF"},{"c":"gn","n":"Guinea","b26":0.4,"bwc":0.6,"bu":6.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"gq","n":"Equatorial Guinea","b26":2.0,"bwc":1.2,"bu":4.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"gr","n":"Greece","b26":18.7,"bwc":15.0,"bu":195.0,"aui":1.43,"wc":1511,"wcpm":145.2,"un":0,"pub":1,"fh":"F"},{"c":"gt","n":"Guatemala","b26":1.7,"bwc":1.3,"bu":32.0,"aui":0.36,"wc":180,"wcpm":9.8,"un":0,"pub":1,"fh":"PF"},{"c":"gw","n":"Guinea-Bissau","b26":0.3,"bwc":0.4,"bu":1.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"PF"},{"c":"gy","n":"Guyana","b26":9.3,"bwc":5.5,"bu":8.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"hk","n":"Hong Kong SAR","b26":79.8,"bwc":49.6,"bu":600.0,"aui":null,"wc":46802,"wcpm":6220.3,"un":1,"pub":0,"fh":"PF"},{"c":"hn","n":"Honduras","b26":1.5,"bwc":1.1,"bu":16.0,"aui":0.24,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"PF"},{"c":"hr","n":"Croatia","b26":21.5,"bwc":15.7,"bu":83.0,"aui":1.76,"wc":452,"wcpm":116.9,"un":0,"pub":1,"fh":"F"},{"c":"ht","n":"Haiti","b26":0.7,"bwc":0.5,"bu":8.0,"aui":0.14,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"NF"},{"c":"hu","n":"Hungary","b26":25.6,"bwc":15.4,"bu":244.0,"aui":1.01,"wc":1513,"wcpm":158.2,"un":0,"pub":1,"fh":"PF"},{"c":"id","n":"Indonesia","b26":2.3,"bwc":1.7,"bu":651.0,"aui":0.41,"wc":4257,"wcpm":15.0,"un":0,"pub":1,"fh":"PF"},{"c":"ie","n":"Ireland","b26":48.8,"bwc":29.9,"bu":263.0,"aui":3.42,"wc":673,"wcpm":124.7,"un":0,"pub":1,"fh":"F"},{"c":"il","n":"Israel","b26":22.5,"bwc":15.8,"bu":225.0,"aui":3.04,"wc":3800,"wcpm":381.0,"un":0,"pub":1,"fh":"F"},{"c":"in","n":"India","b26":1.7,"bwc":1.2,"bu":2472.0,"aui":0.3,"wc":16412,"wcpm":11.3,"un":0,"pub":1,"fh":"PF"},{"c":"iq","n":"Iraq","b26":3.5,"bwc":1.4,"bu":162.0,"aui":0.23,"wc":899,"wcpm":19.5,"un":0,"pub":1,"fh":"NF"},{"c":"ir","n":"Iran","b26":39.7,"bwc":369.7,"bu":3639.0,"aui":null,"wc":7077,"wcpm":77.3,"un":1,"pub":0,"fh":"NF"},{"c":"is","n":"Iceland","b26":184.9,"bwc":110.2,"bu":71.0,"aui":4.18,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"F"},{"c":"it","n":"Italy","b26":23.9,"bwc":16.5,"bu":1410.0,"aui":1.63,"wc":8150,"wcpm":138.2,"un":0,"pub":1,"fh":"F"},{"c":"jm","n":"Jamaica","b26":8.2,"bwc":7.6,"bu":23.0,"aui":0.74,"wc":2496,"wcpm":879.1,"un":0,"pub":1,"fh":"F"},{"c":"jo","n":"Jordan","b26":8.9,"bwc":7.2,"bu":102.0,"aui":0.59,"wc":735,"wcpm":63.6,"un":0,"pub":1,"fh":"PF"},{"c":"jp","n":"Japan","b26":8.5,"bwc":6.0,"bu":1053.0,"aui":1.94,"wc":17513,"wcpm":141.3,"un":0,"pub":1,"fh":"F"},{"c":"ke","n":"Kenya","b26":2.9,"bwc":2.1,"bu":162.0,"aui":0.34,"wc":1047,"wcpm":18.6,"un":0,"pub":1,"fh":"PF"},{"c":"kg","n":"Kyrgyzstan","b26":8.2,"bwc":4.0,"bu":59.0,"aui":0.33,"wc":178,"wcpm":24.6,"un":0,"pub":1,"fh":"NF"},{"c":"kh","n":"Cambodia","b26":2.0,"bwc":2.0,"bu":34.0,"aui":0.2,"wc":971,"wcpm":55.0,"un":0,"pub":1,"fh":"NF"},{"c":"ki","n":"Kiribati","b26":8.1,"bwc":1.5,"bu":1.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":null},{"c":"km","n":"Comoros","b26":1.8,"bwc":1.0,"bu":2.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"PF"},{"c":"kn","n":"Saint Kitts and Nevis","b26":475.0,"bwc":9.0,"bu":22.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"kp","n":"North Korea","b26":0.0,"bwc":0.0,"bu":0.0,"aui":null,"wc":0,"wcpm":0.0,"un":1,"pub":0,"fh":"NF"},{"c":"kr","n":"South Korea","b26":11.9,"bwc":4.8,"bu":616.0,"aui":3.85,"wc":5815,"wcpm":112.4,"un":0,"pub":1,"fh":"F"},{"c":"kw","n":"Kuwait","b26":9.9,"bwc":8.7,"bu":49.0,"aui":0.89,"wc":237,"wcpm":48.4,"un":0,"pub":1,"fh":"NF"},{"c":"kz","n":"Kazakhstan","b26":25.4,"bwc":12.5,"bu":523.0,"aui":0.7,"wc":1203,"wcpm":58.4,"un":0,"pub":1,"fh":"NF"},{"c":"la","n":"Laos","b26":2.9,"bwc":1.4,"bu":22.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"lb","n":"Lebanon","b26":7.1,"bwc":5.0,"bu":41.0,"aui":0.88,"wc":445,"wcpm":76.6,"un":0,"pub":1,"fh":"PF"},{"c":"lc","n":"Saint Lucia","b26":5.6,"bwc":4.9,"bu":1.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"li","n":"Liechtenstein","b26":356.2,"bwc":110.6,"bu":14.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":null},{"c":"lk","n":"Sri Lanka","b26":2.5,"bwc":2.0,"bu":56.0,"aui":0.52,"wc":832,"wcpm":38.0,"un":0,"pub":1,"fh":"PF"},{"c":"lr","n":"Liberia","b26":0.4,"bwc":0.3,"bu":2.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"PF"},{"c":"ls","n":"Lesotho","b26":2.4,"bwc":2.3,"bu":6.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"lt","n":"Lithuania","b26":129.1,"bwc":55.7,"bu":373.0,"aui":2.27,"wc":723,"wcpm":250.3,"un":0,"pub":1,"fh":"F"},{"c":"lu","n":"Luxembourg","b26":137.1,"bwc":121.5,"bu":93.0,"aui":4.82,"wc":334,"wcpm":493.3,"un":0,"pub":1,"fh":"F"},{"c":"lv","n":"Latvia","b26":232.7,"bwc":73.8,"bu":434.0,"aui":2.38,"wc":398,"wcpm":213.3,"un":0,"pub":1,"fh":"F"},{"c":"ly","n":"Libya","b26":6.1,"bwc":4.1,"bu":45.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"ma","n":"Morocco","b26":4.6,"bwc":4.4,"bu":176.0,"aui":0.88,"wc":7075,"wcpm":185.8,"un":0,"pub":1,"fh":"PF"},{"c":"mc","n":"Monaco","b26":149.9,"bwc":84.9,"bu":6.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"md","n":"Moldova","b26":88.2,"bwc":32.7,"bu":212.0,"aui":1.36,"wc":617,"wcpm":256.8,"un":0,"pub":1,"fh":"PF"},{"c":"me","n":"Montenegro","b26":56.3,"bwc":44.1,"bu":35.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"PF"},{"c":"mg","n":"Madagascar","b26":0.6,"bwc":0.6,"bu":21.0,"aui":0.1,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"PF"},{"c":"mh","n":"Marshall Islands","b26":6.7,"bwc":2.2,"bu":0.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":null},{"c":"mk","n":"North Macedonia","b26":11.5,"bwc":7.7,"bu":21.0,"aui":0.98,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"PF"},{"c":"ml","n":"Mali","b26":0.5,"bwc":0.3,"bu":12.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"mm","n":"Myanmar","b26":1.7,"bwc":0.3,"bu":91.0,"aui":null,"wc":158,"wcpm":2.9,"un":1,"pub":0,"fh":"NF"},{"c":"mn","n":"Mongolia","b26":4.2,"bwc":4.7,"bu":15.0,"aui":1.15,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"F"},{"c":"mo","n":"Macao SAR","b26":23.5,"bwc":15.0,"bu":16.0,"aui":null,"wc":1198,"wcpm":1743.8,"un":1,"pub":0,"fh":null},{"c":"mr","n":"Mauritania","b26":1.2,"bwc":1.0,"bu":6.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"PF"},{"c":"mt","n":"Malta","b26":34.0,"bwc":28.5,"bu":19.0,"aui":3.94,"wc":204,"wcpm":358.6,"un":0,"pub":1,"fh":"F"},{"c":"mu","n":"Mauritius","b26":100.4,"bwc":138.4,"bu":125.0,"aui":1.61,"wc":1223,"wcpm":981.7,"un":0,"pub":1,"fh":"F"},{"c":"mv","n":"Maldives","b26":15.4,"bwc":15.3,"bu":8.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"PF"},{"c":"mw","n":"Malawi","b26":0.7,"bwc":0.5,"bu":15.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"PF"},{"c":"mx","n":"Mexico","b26":4.4,"bwc":3.2,"bu":576.0,"aui":0.61,"wc":5278,"wcpm":40.3,"un":0,"pub":1,"fh":"PF"},{"c":"my","n":"Malaysia","b26":6.7,"bwc":4.5,"bu":237.0,"aui":0.83,"wc":3556,"wcpm":100.0,"un":0,"pub":1,"fh":"PF"},{"c":"mz","n":"Mozambique","b26":0.4,"bwc":0.2,"bu":12.0,"aui":0.08,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"PF"},{"c":"na","n":"Namibia","b26":3.5,"bwc":3.2,"bu":11.0,"aui":0.44,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"F"},{"c":"ne","n":"Niger","b26":0.1,"bwc":0.1,"bu":3.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"ng","n":"Nigeria","b26":0.9,"bwc":0.7,"bu":201.0,"aui":0.22,"wc":2048,"wcpm":8.8,"un":0,"pub":1,"fh":"PF"},{"c":"ni","n":"Nicaragua","b26":2.6,"bwc":1.6,"bu":18.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"nl","n":"The Netherlands","b26":262.3,"bwc":120.2,"bu":4721.0,"aui":3.82,"wc":8238,"wcpm":457.8,"un":0,"pub":1,"fh":"F"},{"c":"no","n":"Norway","b26":73.6,"bwc":37.0,"bu":410.0,"aui":3.98,"wc":1101,"wcpm":197.6,"un":0,"pub":1,"fh":"F"},{"c":"np","n":"Nepal","b26":1.5,"bwc":1.1,"bu":44.0,"aui":0.39,"wc":490,"wcpm":16.5,"un":0,"pub":1,"fh":"PF"},{"c":"nr","n":"Nauru","b26":26.9,"bwc":6.6,"bu":0.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":null},{"c":"nz","n":"New Zealand","b26":33.6,"bwc":25.3,"bu":178.0,"aui":4.61,"wc":4326,"wcpm":818.2,"un":0,"pub":1,"fh":"F"},{"c":"om","n":"Oman","b26":7.9,"bwc":3.9,"bu":42.0,"aui":0.68,"wc":218,"wcpm":41.3,"un":0,"pub":1,"fh":"NF"},{"c":"pa","n":"Panama","b26":11.4,"bwc":4.2,"bu":52.0,"aui":1.24,"wc":67,"wcpm":14.8,"un":0,"pub":1,"fh":"F"},{"c":"pe","n":"Peru","b26":3.2,"bwc":2.4,"bu":110.0,"aui":0.96,"wc":3366,"wcpm":98.4,"un":0,"pub":1,"fh":"PF"},{"c":"pg","n":"Papua New Guinea","b26":0.9,"bwc":0.6,"bu":9.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"PF"},{"c":"ph","n":"Philippines","b26":2.3,"bwc":1.5,"bu":272.0,"aui":0.42,"wc":9283,"wcpm":80.1,"un":0,"pub":1,"fh":"PF"},{"c":"pk","n":"Pakistan","b26":5.0,"bwc":0.7,"bu":1256.0,"aui":0.3,"wc":3074,"wcpm":12.2,"un":0,"pub":1,"fh":"PF"},{"c":"pl","n":"Poland","b26":32.1,"bwc":23.7,"bu":1172.0,"aui":1.31,"wc":6244,"wcpm":170.8,"un":0,"pub":1,"fh":"F"},{"c":"pr","n":"Puerto Rico","b26":10.1,"bwc":4.8,"bu":32.0,"aui":1.7,"wc":464,"wcpm":144.9,"un":0,"pub":1,"fh":null},{"c":"ps","n":"Palestine","b26":4.8,"bwc":3.0,"bu":25.0,"aui":0.41,"wc":385,"wcpm":72.8,"un":0,"pub":1,"fh":null},{"c":"pt","n":"Portugal","b26":26.1,"bwc":17.3,"bu":279.0,"aui":3.19,"wc":2004,"wcpm":187.4,"un":0,"pub":1,"fh":"F"},{"c":"pw","n":"Palau","b26":12.8,"bwc":19.0,"bu":0.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":null},{"c":"py","n":"Paraguay","b26":4.5,"bwc":2.6,"bu":31.0,"aui":0.57,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"PF"},{"c":"qa","n":"Qatar","b26":18.8,"bwc":11.0,"bu":54.0,"aui":1.66,"wc":530,"wcpm":185.5,"un":0,"pub":1,"fh":"NF"},{"c":"ro","n":"Romania","b26":25.6,"bwc":21.4,"bu":487.0,"aui":1.27,"wc":5088,"wcpm":267.1,"un":0,"pub":1,"fh":"F"},{"c":"rs","n":"Serbia","b26":21.2,"bwc":18.9,"bu":140.0,"aui":1.3,"wc":864,"wcpm":131.2,"un":0,"pub":1,"fh":"PF"},{"c":"ru","n":"Russia","b26":675.7,"bwc":331.0,"bu":96990.0,"aui":null,"wc":113415,"wcpm":790.2,"un":1,"pub":0,"fh":"NF"},{"c":"rw","n":"Rwanda","b26":1.1,"bwc":0.7,"bu":15.0,"aui":0.19,"wc":295,"wcpm":20.7,"un":0,"pub":1,"fh":"NF"},{"c":"sa","n":"Saudi Arabia","b26":10.4,"bwc":12.8,"bu":368.0,"aui":0.86,"wc":4963,"wcpm":140.6,"un":0,"pub":1,"fh":"NF"},{"c":"sb","n":"Solomon Islands","b26":2.0,"bwc":0.8,"bu":2.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"sc","n":"Seychelles","b26":285.6,"bwc":64.4,"bu":35.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"sd","n":"Sudan","b26":0.6,"bwc":0.7,"bu":30.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"se","n":"Sweden","b26":97.4,"bwc":57.5,"bu":1029.0,"aui":2.99,"wc":1682,"wcpm":159.1,"un":0,"pub":1,"fh":"F"},{"c":"sg","n":"Singapore","b26":71.4,"bwc":81.1,"bu":431.0,"aui":6.12,"wc":13345,"wcpm":2210.6,"un":0,"pub":1,"fh":"PF"},{"c":"si","n":"Slovenia","b26":31.9,"bwc":23.5,"bu":68.0,"aui":2.01,"wc":490,"wcpm":230.3,"un":0,"pub":1,"fh":"F"},{"c":"sk","n":"Slovakia","b26":25.5,"bwc":18.7,"bu":138.0,"aui":1.47,"wc":351,"wcpm":64.7,"un":0,"pub":1,"fh":"F"},{"c":"sl","n":"Sierra Leone","b26":0.4,"bwc":0.6,"bu":3.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"PF"},{"c":"sm","n":"San Marino","b26":22.6,"bwc":25.0,"bu":1.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":null},{"c":"sn","n":"Senegal","b26":1.7,"bwc":8.3,"bu":31.0,"aui":0.4,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"F"},{"c":"so","n":"Somalia","b26":0.5,"bwc":0.6,"bu":10.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"sr","n":"Suriname","b26":8.3,"bwc":7.6,"bu":5.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"ss","n":"South Sudan","b26":0.3,"bwc":0.2,"bu":3.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"st","n":"São Tomé and Príncipe","b26":4.4,"bwc":1.9,"bu":1.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"sv","n":"El Salvador","b26":4.4,"bwc":2.3,"bu":28.0,"aui":0.55,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"PF"},{"c":"sy","n":"Syria","b26":1.8,"bwc":0.7,"bu":45.0,"aui":null,"wc":939,"wcpm":38.1,"un":1,"pub":0,"fh":"NF"},{"c":"sz","n":"Eswatini","b26":2.0,"bwc":2.1,"bu":3.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"td","n":"Chad","b26":0.2,"bwc":0.2,"bu":5.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"tg","n":"Togo","b26":1.5,"bwc":1.1,"bu":14.0,"aui":0.22,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"PF"},{"c":"th","n":"Thailand","b26":4.4,"bwc":3.6,"bu":312.0,"aui":0.66,"wc":1231,"wcpm":17.2,"un":0,"pub":1,"fh":"NF"},{"c":"tj","n":"Tajikistan","b26":2.1,"bwc":0.8,"bu":22.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"tl","n":"Timor-Leste","b26":0.6,"bwc":0.7,"bu":1.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"tm","n":"Turkmenistan","b26":142.7,"bwc":270.4,"bu":1069.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"NF"},{"c":"tn","n":"Tunisia","b26":7.2,"bwc":13.2,"bu":89.0,"aui":1.31,"wc":844,"wcpm":68.7,"un":0,"pub":1,"fh":"PF"},{"c":"to","n":"Tonga","b26":14.2,"bwc":3.7,"bu":1.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":null},{"c":"tr","n":"Türkiye","b26":9.6,"bwc":8.2,"bu":822.0,"aui":0.66,"wc":8965,"wcpm":104.8,"un":0,"pub":1,"fh":"NF"},{"c":"tt","n":"Trinidad and Tobago","b26":14.8,"bwc":9.8,"bu":20.0,"aui":1.05,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"F"},{"c":"tv","n":"Tuvalu","b26":13.8,"bwc":25.9,"bu":0.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":null},{"c":"tw","n":"Taiwan","b26":null,"bwc":null,"bu":226.0,"aui":2.1,"wc":11893,"wcpm":null,"un":0,"pub":1,"fh":"F"},{"c":"tz","n":"Tanzania","b26":1.0,"bwc":0.4,"bu":70.0,"aui":0.06,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"NF"},{"c":"ua","n":"Ukraine","b26":47.5,"bwc":27.6,"bu":1797.0,"aui":0.73,"wc":6062,"wcpm":160.1,"un":0,"pub":1,"fh":"PF"},{"c":"ug","n":"Uganda","b26":1.2,"bwc":1.0,"bu":61.0,"aui":0.1,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"NF"},{"c":"us","n":"United States","b26":57.5,"bwc":59.9,"bu":19559.0,"aui":4.06,"wc":166800,"wcpm":490.4,"un":0,"pub":1,"fh":"F"},{"c":"uy","n":"Uruguay","b26":8.8,"bwc":6.3,"bu":30.0,"aui":1.83,"wc":739,"wcpm":218.2,"un":0,"pub":1,"fh":"F"},{"c":"uz","n":"Uzbekistan","b26":4.2,"bwc":2.4,"bu":154.0,"aui":0.23,"wc":1579,"wcpm":43.4,"un":0,"pub":1,"fh":"NF"},{"c":"va","n":"Vatican City","b26":null,"bwc":null,"bu":1.0,"aui":null,"wc":0,"wcpm":null,"un":0,"pub":0,"fh":null},{"c":"vc","n":"Saint Vincent and the Grenadines","b26":7.1,"bwc":8.1,"bu":1.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"ve","n":"Venezuela","b26":2.9,"bwc":1.9,"bu":82.0,"aui":null,"wc":2358,"wcpm":83.0,"un":1,"pub":0,"fh":"NF"},{"c":"vn","n":"Vietnam","b26":2.9,"bwc":2.2,"bu":291.0,"aui":0.48,"wc":8139,"wcpm":80.6,"un":0,"pub":1,"fh":"NF"},{"c":"vu","n":"Vanuatu","b26":5.9,"bwc":4.5,"bu":2.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":null},{"c":"ws","n":"Samoa","b26":4.2,"bwc":1.9,"bu":1.0,"aui":null,"wc":0,"wcpm":0.0,"un":0,"pub":0,"fh":"F"},{"c":"ye","n":"Yemen","b26":2.6,"bwc":5.3,"bu":107.0,"aui":null,"wc":937,"wcpm":23.1,"un":1,"pub":0,"fh":"NF"},{"c":"za","n":"South Africa","b26":5.3,"bwc":4.8,"bu":340.0,"aui":0.45,"wc":1184,"wcpm":18.5,"un":0,"pub":1,"fh":"F"},{"c":"zm","n":"Zambia","b26":1.1,"bwc":1.9,"bu":24.0,"aui":0.14,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"PF"},{"c":"zw","n":"Zimbabwe","b26":0.9,"bwc":1.0,"bu":15.0,"aui":0.2,"wc":0,"wcpm":0.0,"un":0,"pub":1,"fh":"NF"}],"within":{"cn":{"m":["2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04"],"w":[0.893,1.51,1.298,0.903,0.669,-0.169,-0.846,-0.56,-0.783,-1.439,-1.458,-0.239,0.221],"b":[0.848,1.005,1.254,1.224,1.245,0.495,-1.055,-0.855,-0.851,-0.847,-0.73,-1.071,-0.664],"wr":[12154,20904,17355,12265,9987,4781,2637,3393,2787,1567,1540,4497,6739],"br":[3581,3735,3992,3960,3982,3259,2153,2271,2274,2276,2348,2144,2390],"r":0.85},"hk":{"m":["2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04"],"w":[-1.499,-0.365,-0.184,0.203,0.062,0.046,2.007,1.13,0.06,-1.643,-0.944,0.587,0.54],"b":[1.783,1.235,0.95,0.822,0.375,0.003,-0.658,-0.388,-0.495,-0.755,-1.487,-1.401,0.016],"wr":[1400,2581,2845,3506,3249,3221,9275,5779,3245,1295,1888,4313,4205],"br":[494,451,431,422,392,369,331,346,340,326,289,293,370],"r":-0.26},"ru":{"m":["2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04"],"w":[-0.785,1.697,1.443,0.158,-0.61,-0.518,-0.072,1.152,0.719,-1.571,-1.148,-0.319,-0.144],"b":[-0.489,0.701,0.798,0.323,-0.234,-0.64,-2.667,-0.718,0.067,0.25,1.064,0.617,0.927],"wr":[5687,16624,14895,8549,6136,6385,7741,13134,10894,4049,4862,6957,7502],"br":[45770,49850,50196,48514,46615,45277,39148,45024,47630,48260,51162,49548,50664],"r":0.06},"ir":{"m":["2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04"],"w":[-1.056,0.708,1.071,0.188,0.439,0.45,0.415,1.313,-0.25,-1.921,-1.742,0.039,0.347],"b":[1.445,1.52,1.189,0.925,0.632,-0.018,-0.877,-0.903,-0.866,-0.788,-0.417,-0.693,-1.149],"wr":[252,723,898,530,616,620,607,1038,408,150,167,485,583],"br":[50554,51750,46712,43058,39331,32170,24671,24471,24754,25354,28440,26110,22679],"r":0.15}},"share":{"m":["2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04"],"s":[0.4054,0.411,0.377,0.345,0.3616,0.3341,0.3523,0.3439,0.3218,0.2432,0.2286,0.2694,0.317]},"lang":[{"group":"Claude supported","conversations":534454.0,"english_share":0.6693,"chinese_share":0.0571,"mean_turns":2.3109},{"group":"Claude unsupported","conversations":279526.0,"english_share":0.3732,"chinese_share":0.304,"mean_turns":2.4303},{"group":"by","conversations":4637.0,"english_share":0.3365,"chinese_share":0.0256,"mean_turns":2.6684},{"group":"cn","conversations":100606.0,"english_share":0.3372,"chinese_share":0.6442,"mean_turns":2.5441},{"group":"hk","conversations":46802.0,"english_share":0.5685,"chinese_share":0.4128,"mean_turns":1.9875},{"group":"ir","conversations":7077.0,"english_share":0.6418,"chinese_share":0.0,"mean_turns":2.7029},{"group":"ru","conversations":113415.0,"english_share":0.3091,"chinese_share":0.0029,"mean_turns":2.477},{"group":"us","conversations":166800.0,"english_share":0.865,"chinese_share":0.09,"mean_turns":1.9576}]}</script>
+<script>
+(() => {
+"use strict";
+const REPO = "https://github.com/zhicongchen/tor-ai-divide";
+const PAGE = "https://zhicongchen.github.io/tor-ai-divide/";
+const DATA = JSON.parse(document.getElementById("study-data").textContent);
+const NS = "http://www.w3.org/2000/svg";
+const COL = { sup: "#338ced", uns: "#e76624", cn: "#00a888", wc: "#a99cf6", br: "#e76624", en: "#338ced", zh: "#e76624", ot: "#5f5b6b" };
+const nf = (d) => new Intl.NumberFormat("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+const fmt0 = nf(0), fmt1 = nf(1), fmt2 = nf(2);
+const C = DATA.countries;
+
+document.querySelectorAll(".js-repo").forEach(a => a.href = REPO + (a.dataset.path || ""));
+
+/* ---------- helpers ---------- */
+function el(tag, attrs = {}, parent, text) {
+  const isSvg = ["svg","g","path","line","rect","circle","text","tspan","use","title"].includes(tag);
+  const e = isSvg ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const k in attrs) {
+    if (attrs[k] === undefined || attrs[k] === null) continue;
+    e.setAttribute(k, attrs[k]);
+  }
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function niceTicks(min, max, count) {
+  const span = max - min || 1;
+  const step0 = span / count, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const err = step0 / mag;
+  const step = (err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1) * mag;
+  const lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step;
+  const out = [];
+  for (let v = lo; v <= hi + step / 2; v += step) out.push(+v.toFixed(10));
+  return { ticks: out, lo, hi, step };
+}
+function decimalsFor(step) { return step >= 1 ? 0 : Math.min(3, Math.ceil(-Math.log10(step))); }
+function ols(xs, ys) {
+  const n = xs.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; syy += (ys[i] - my) ** 2; }
+  const b = sxy / sxx; return { b, a: my - b * mx, r: sxy / Math.sqrt(sxx * syy), n };
+}
+function onResize(fn) { let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fn, 120); }); }
+function placeTip(tip, host, px, py) {
+  const tw = tip.offsetWidth, th = tip.offsetHeight, hw = host.clientWidth;
+  let x = px + 14; if (x + tw > hw) x = px - tw - 14; if (x < 0) x = 0;
+  let y = py - th - 10; if (y < 0) y = py + 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+
+/* ---------- share ---------- */
+(() => {
+  const url = location.protocol.startsWith("http") ? location.href.split("#")[0] : PAGE;
+  const text = "Who is counted in AI adoption? Vendor AI statistics miss the 13 regions where Claude is not offered: a third of WildChat's conversations and most of the world's Tor bridge users.";
+  document.getElementById("share-x").href = "https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url);
+  document.getElementById("share-li").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(url);
+  document.getElementById("share-bs").href = "https://bsky.app/intent/compose?text=" + encodeURIComponent(text + " " + url);
+  const b = document.getElementById("share-copy");
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; }
+    catch { b.textContent = url; }
+    setTimeout(() => b.textContent = "Copy link", 2000);
+  });
+})();
+
+/* ---------- coverage numbers (from embedded data) ---------- */
+const POP = C.filter(c => c.wcpm !== null);
+const tot = (arr, k) => arr.reduce((s, c) => s + (c[k] || 0), 0);
+const COV = {
+  wc: { sup: tot(POP.filter(c => !c.un), "wc"), uns: tot(POP.filter(c => c.un), "wc") },
+  br: { sup: tot(POP.filter(c => !c.un), "bu"), uns: tot(POP.filter(c => c.un), "bu") },
+  aei: { sup: POP.filter(c => !c.un && c.pub).length, uns: POP.filter(c => c.un && c.pub).length },
+  n: { sup: POP.filter(c => !c.un).length, uns: POP.filter(c => c.un).length }
+};
+document.getElementById("stat-wc").textContent = fmt1.format(COV.wc.uns / (COV.wc.sup + COV.wc.uns) * 100) + "%";
+document.getElementById("stat-br").textContent = fmt1.format(COV.br.uns / (COV.br.sup + COV.br.uns) * 100) + "%";
+
+/* ---------- scatter ---------- */
+(() => {
+  const host = document.getElementById("sc");
+  const tip = el("div", { class: "tip", role: "status" }, host);
+  const L10 = Math.log10;
+  const MODES = {
+    aui: {
+      title: "Claude usage vs. Tor bridge users",
+      sub: "Anthropic Usage Index (AEI, April – May 2026) against bridge users per million over the same window. Claude-unsupported regions cannot appear: the vendor does not serve them.",
+      pts: C.filter(c => c.pub && c.aui && c.b26 !== null).map(c => ({ c, x: 1 + c.b26, y: c.aui, g: c.un ? "uns" : "sup" })),
+      ylab: "Claude usage index (log scale)", yfmt: v => fmt2.format(v), xkey: "b26", ylog: v => L10(v), yinv: v => 10 ** v,
+      ytick: [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10], yname: "Claude usage index", labels: ["us","sg","il","in","de","jp","ch"]
+    },
+    wc: {
+      title: "WildChat activity vs. Tor bridge users",
+      sub: "WildChat conversations per million (April 2023 – April 2024) against bridge users per million over the same window. Claude-unsupported regions are highlighted: they are present here, and absent from the vendor index.",
+      pts: C.filter(c => c.wcpm !== null && c.bwc !== null && c.wc > 0).map(c => ({ c, x: 1 + c.bwc, y: 1 + c.wcpm, g: c.un ? "uns" : "sup" })),
+      ylab: "WildChat conversations per million (log scale)", yfmt: v => fmt0.format(v), xkey: "bwc", ylog: v => L10(v), yinv: v => 10 ** v,
+      ytick: [1, 10, 100, 1000, 10000], yname: "WildChat per million", labels: ["hk","ru","cn","by","ir","us","sg","in"]
+    }
+  };
+  let mode = "aui", hover = null;
+  const legend = document.getElementById("sc-legend");
+  function drawLegend() {
+    legend.innerHTML = "";
+    const items = mode === "aui"
+      ? [["Claude-supported, published", COL.sup]]
+      : [["Claude-supported", COL.sup], ["Claude-unsupported", COL.uns]];
+    items.forEach(([t, c]) => { const s = el("span", {}, legend); el("span", { class: "key sw", style: `background:${c}` }, s); s.appendChild(document.createTextNode(t)); });
+    const s = el("span", {}, legend); el("span", { class: "key", style: "background:#cfc9de" }, s); s.appendChild(document.createTextNode(mode === "aui" ? "fit" : "fit, supported countries"));
+  }
+  function draw() {
+    const M = MODES[mode];
+    document.getElementById("sc-title").textContent = M.title;
+    document.getElementById("sc-sub").textContent = M.sub;
+    host.querySelectorAll("svg").forEach(s => s.remove());
+    const W = Math.max(300, host.clientWidth), H = Math.min(460, Math.max(320, W * 0.5));
+    const m = { t: 14, r: 18, b: 46, l: 58 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const xs = M.pts.map(p => L10(p.x)), ys = M.pts.map(p => M.ylog(p.y));
+    const xmin = 0, xmax = Math.max(...xs) * 1.04;
+    const ymin = Math.min(...ys) - 0.08, ymax = Math.max(...ys) + 0.08;
+    const X = v => m.l + (v - xmin) / (xmax - xmin) * iw;
+    const Y = v => m.t + (1 - (v - ymin) / (ymax - ymin)) * ih;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": M.title }, host);
+    const ax = el("g", { class: "ax" }, svg);
+    [0, 1, 3, 10, 30, 100, 300, 1000].forEach(v => {
+      const lv = L10(1 + v); if (lv > xmax) return;
+      el("line", { x1: X(lv), x2: X(lv), y1: m.t, y2: m.t + ih, stroke: "var(--grid)" }, ax);
+      el("text", { x: X(lv), y: m.t + ih + 18, "text-anchor": "middle" }, ax, fmt0.format(v));
+    });
+    M.ytick.forEach(v => {
+      const lv = M.ylog(mode === "wc" ? 1 + v : v); if (lv < ymin || lv > ymax) return;
+      el("line", { x1: m.l, x2: m.l + iw, y1: Y(lv), y2: Y(lv), stroke: "var(--grid)" }, ax);
+      el("text", { x: m.l - 8, y: Y(lv) + 4, "text-anchor": "end" }, ax, v >= 1000 ? fmt0.format(v) : String(v));
+    });
+    el("text", { class: "title", x: m.l + iw / 2, y: H - 6, "text-anchor": "middle" }, ax, "Tor bridge users per million (log scale)");
+    el("text", { class: "title", x: -(m.t + ih / 2), y: 14, transform: "rotate(-90)", "text-anchor": "middle" }, ax, M.ylab);
+    if (mode === "aui") {
+      el("line", { x1: m.l, x2: m.l + iw, y1: Y(0), y2: Y(0), stroke: "#6e6a7e", "stroke-dasharray": "4 4" }, ax);
+      el("text", { x: m.l + iw - 4, y: Y(0) - 6, "text-anchor": "end" }, ax, "proportional use (1.0)");
+    }
+    // fit on supported countries
+    const sup = M.pts.map((p, i) => [xs[i], ys[i], p.g]).filter(d => d[2] === "sup");
+    const f = ols(sup.map(d => d[0]), sup.map(d => d[1]));
+    const fx0 = Math.min(...sup.map(d => d[0])), fx1 = Math.max(...sup.map(d => d[0]));
+    el("line", { x1: X(fx0), y1: Y(f.a + f.b * fx0), x2: X(fx1), y2: Y(f.a + f.b * fx1), stroke: "#cfc9de", "stroke-width": 2, "stroke-linecap": "round", opacity: .8 }, svg);
+    if (mode === "wc") {
+      const un = M.pts.map((p, i) => [xs[i], ys[i], p.g]).filter(d => d[2] === "uns");
+      M.unsN = un.length;
+    }
+    M.fit = f;
+    // points: supported first, unsupported on top
+    const g = el("g", {}, svg);
+    const order = M.pts.map((p, i) => i).sort((a, b) => (M.pts[a].g === "uns") - (M.pts[b].g === "uns"));
+    const dots = [], labels = [];
+    order.forEach(i => {
+      const p = M.pts[i];
+      const r = p.g === "uns" ? 6.5 : 5;
+      const d = el("circle", { class: "pt", cx: X(xs[i]), cy: Y(ys[i]), r, fill: COL[p.g], "fill-opacity": p.g === "uns" ? .95 : .72, stroke: "#15131c", "stroke-width": 1 }, g);
+      d._p = p; d._x = X(xs[i]); d._y = Y(ys[i]); dots.push(d);
+      if (M.labels.includes(p.c.c))
+        labels.push(el("text", { x: X(xs[i]) + 9, y: Y(ys[i]) + 4, fill: p.g === "uns" ? "#f3b08c" : "#a9a5b8", "font-size": 12, "font-family": "var(--sans)", "pointer-events": "none" }, null, p.c.n));
+    });
+    labels.forEach(t => g.appendChild(t));
+    function show(d) {
+      dots.forEach(x => x.classList.toggle("hl", x === d)); svg.classList.toggle("dim", !!d);
+      if (!d) { tip.classList.remove("show"); return; }
+      const c = d._p.c;
+      tip.innerHTML = "";
+      el("div", { class: "th" }, tip, c.n);
+      const row = (lab, v, col) => { const r = el("div", { class: "row" }, tip); if (col) el("i", { style: `background:${col}` }, r); el("span", {}, r, lab); el("b", {}, r, v); };
+      row("Claude access", c.un ? "not offered" : "offered", c.un ? COL.uns : COL.sup);
+      row("Bridge users / M", fmt1.format(c[M.xkey]));
+      if (mode === "aui") row("Claude usage index", fmt2.format(c.aui));
+      else { row("WildChat / M", fmt0.format(c.wcpm)); row("Conversations", fmt0.format(c.wc)); }
+      tip.classList.add("show");
+      const sr = svg.getBoundingClientRect(), k = sr.width / W;
+      placeTip(tip, host, d._x * k, d._y * k);
+    }
+    svg.addEventListener("pointermove", e => {
+      const r = svg.getBoundingClientRect(), k = W / r.width;
+      const px = (e.clientX - r.left) * k, py = (e.clientY - r.top) * k;
+      let best = null, bd = 18 * 18;
+      dots.forEach(d => { const dd = (d._x - px) ** 2 + (d._y - py) ** 2; if (dd < bd) { bd = dd; best = d; } });
+      if (best !== hover) { hover = best; show(best); }
+    });
+    svg.addEventListener("pointerleave", () => { hover = null; show(null); });
+    // readout
+    const ro = document.getElementById("sc-readout"); ro.innerHTML = "";
+    const chip = (html) => { const s = el("span", { class: "chip" }, ro); s.innerHTML = html; };
+    chip(`Countries <b>${M.pts.length}</b>`);
+    chip(`Correlation, supported <b>r = ${fmt2.format(f.r)}</b>`);
+    if (mode === "wc") chip(`<i style="background:${COL.uns}"></i>Unsupported regions shown <b>${M.unsN}</b>`);
+    else chip(`<i style="background:${COL.uns}"></i>Unsupported regions shown <b>0 of 13</b>`);
+  }
+  document.getElementById("sc-seg").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    mode = b.dataset.v;
+    [...e.currentTarget.children].forEach(x => x.setAttribute("aria-pressed", x === b));
+    drawLegend(); draw();
+  });
+  drawLegend(); draw(); onResize(draw);
+})();
+
+/* ---------- within-country small multiples ---------- */
+(() => {
+  const leg = document.getElementById("tr-legend");
+  [["WildChat conversations", COL.wc], ["Tor bridge users", COL.br]].forEach(([t, c]) => { const s = el("span", {}, leg); el("span", { class: "key", style: `background:${c};height:3px;width:18px` }, s); s.appendChild(document.createTextNode(t)); });
+  const grid = document.getElementById("tr-grid");
+  const SPEC = [["cn", "China Mainland", "State-blocked + geofenced"], ["hk", "Hong Kong SAR", "Geofenced only"], ["ru", "Russia", "Geofenced only"], ["ir", "Iran", "Geofenced only"]];
+  const charts = SPEC.map(([k, name, sub]) => {
+    const W = DATA.within[k];
+    const card = el("div", { class: "card chart-card reveal" + (k === "cn" ? " focus" : "") }, grid);
+    const h = el("h3", {}, card, name); el("b", {}, h, "r = " + fmt2.format(W.r));
+    el("p", { class: "sub" }, card, sub);
+    const host = el("div", { class: "chart" }, card);
+    return { k, name, W, host };
+  });
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const mlab = s => MON[+s.slice(5, 7) - 1] + " " + s.slice(0, 4);
+  function drawOne({ W, host, name }) {
+    host.innerHTML = "";
+    const tip = el("div", { class: "tip", role: "status" }, host);
+    const w = Math.max(200, host.clientWidth), H = 190;
+    const m = { t: 10, r: 8, b: 26, l: 30 };
+    const iw = w - m.l - m.r, ih = H - m.t - m.b;
+    const n = W.m.length, X = i => m.l + i / (n - 1) * iw;
+    const all = W.w.concat(W.b), yt = niceTicks(Math.min(...all), Math.max(...all), 4);
+    const Y = v => m.t + (1 - (v - yt.lo) / (yt.hi - yt.lo)) * ih;
+    const svg = el("svg", { viewBox: `0 0 ${w} ${H}`, height: H, tabindex: 0, role: "img", "aria-label": `${name}: standardized monthly WildChat conversations and bridge users, correlation ${W.r}` }, host);
+    const ax = el("g", { class: "ax" }, svg);
+    yt.ticks.forEach(v => { el("line", { x1: m.l, x2: m.l + iw, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)" }, ax); el("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, ax, v); });
+    [0, 6, 12].forEach(i => { if (i < n) el("text", { x: X(i), y: H - 6, "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle" }, ax, mlab(W.m[i])); });
+    const path = (arr, c) => el("path", { d: arr.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(""), fill: "none", stroke: c, "stroke-width": 2.4, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    path(W.b, COL.br); path(W.w, COL.wc);
+    const cross = el("line", { y1: m.t, y2: m.t + ih, stroke: "#8a85a0", "stroke-width": 1, opacity: 0 }, svg);
+    const d1 = el("circle", { r: 4, fill: COL.wc, stroke: "#15131c", "stroke-width": 2, opacity: 0 }, svg);
+    const d2 = el("circle", { r: 4, fill: COL.br, stroke: "#15131c", "stroke-width": 2, opacity: 0 }, svg);
+    let cur = null;
+    function show(i) {
+      cur = i; const px = X(i);
+      cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.setAttribute("opacity", .6);
+      d1.setAttribute("cx", px); d1.setAttribute("cy", Y(W.w[i])); d1.setAttribute("opacity", 1);
+      d2.setAttribute("cx", px); d2.setAttribute("cy", Y(W.b[i])); d2.setAttribute("opacity", 1);
+      tip.innerHTML = ""; el("div", { class: "th" }, tip, mlab(W.m[i]));
+      const row = (lab, v, c) => { const r = el("div", { class: "row" }, tip); el("i", { style: `background:${c}` }, r); el("span", {}, r, lab); el("b", {}, r, v); };
+      row("WildChat", fmt0.format(W.wr[i]), COL.wc); row("Bridge users", fmt0.format(W.br[i]), COL.br);
+      tip.classList.add("show");
+      const k = svg.getBoundingClientRect().width / w;
+      placeTip(tip, host, px * k, Math.min(Y(W.w[i]), Y(W.b[i])) * k);
+    }
+    function hide() { cur = null; [cross, d1, d2].forEach(e => e.setAttribute("opacity", 0)); tip.classList.remove("show"); }
+    svg.addEventListener("pointermove", e => { const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) * (w / r.width); show(Math.max(0, Math.min(n - 1, Math.round((px - m.l) / iw * (n - 1))))); });
+    svg.addEventListener("pointerleave", hide);
+    svg.addEventListener("blur", hide);
+    svg.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault(); show(Math.max(0, Math.min(n - 1, (cur ?? -1) + (e.key === "ArrowRight" ? 1 : cur === null ? n : -1))));
+    });
+  }
+  const drawAll = () => charts.forEach(drawOne);
+  drawAll(); onResize(drawAll);
+})();
+
+/* ---------- coverage bars ---------- */
+(() => {
+  const rows = document.getElementById("cover-rows");
+  const pct = (a, b) => a / (a + b) * 100;
+  const R = [
+    ["Countries and territories", "how many fall on each side", COV.n.sup, COV.n.uns, v => fmt0.format(v)],
+    ["WildChat conversations", "third-party gateway, 2023–24", COV.wc.sup, COV.wc.uns, v => fmt1.format(v) + "%", true],
+    ["Tor bridge users", "mean daily users, 2026", COV.br.sup, COV.br.uns, v => fmt1.format(v) + "%", true],
+    ["Published in the vendor index", "Anthropic Economic Index, 2026", COV.aei.sup, COV.aei.uns, v => fmt0.format(v), false, true]
+  ];
+  R.forEach(([t, s, a, b, f, isPct, isAei]) => {
+    const r = el("div", { class: "srow" }, rows);
+    const lab = el("div", { class: "lab" }, r); el("b", {}, lab, t); lab.appendChild(document.createTextNode(s));
+    const st = el("div", { class: "stack", role: "img", "aria-label": `${t}: supported ${isPct ? fmt1.format(pct(a, b)) + "%" : a}, unsupported ${isPct ? fmt1.format(pct(b, a)) + "%" : b}` }, r);
+    const pa = pct(a, b), pb = 100 - pa;
+    const sa = el("div", { style: `flex:${Math.max(pa, .5)} 1 0;background:${COL.sup}`, title: `Supported: ${isPct ? fmt1.format(pa) + "%" : a}` }, st);
+    el("span", {}, sa, isPct ? fmt1.format(pa) + "%" : f(a) + (isAei ? " of " + COV.n.sup : ""));
+    if (isAei && b === 0) {
+      const ghost = el("div", { class: "empty-seg", style: `flex:${pct(COV.n.uns, COV.n.sup)} 1 0`, title: "Unsupported: none can be published" }, st);
+      el("span", {}, ghost, "0 of " + COV.n.uns);
+    } else {
+      const sb = el("div", { style: `flex:${Math.max(pb, .5)} 1 0;background:${COL.uns}`, title: `Unsupported: ${isPct ? fmt1.format(pb) + "%" : b}` }, st);
+      el("span", {}, sb, isPct ? fmt1.format(pb) + "%" : f(b));
+    }
+  });
+  const lg = document.getElementById("cover-legend");
+  [["Claude-supported", COL.sup], ["Claude-unsupported (13 regions)", COL.uns]].forEach(([t, c]) => { const s = el("span", {}, lg); el("span", { class: "key sw", style: `background:${c};border-radius:3px` }, s); s.appendChild(document.createTextNode(t)); });
+})();
+
+/* ---------- language composition ---------- */
+(() => {
+  const NAME = { "Claude supported": ["Supported", "all"], "Claude unsupported": ["Unsupported", "all"], us: ["United States", ""], ru: ["Russia", ""], cn: ["China Mainland", ""], hk: ["Hong Kong SAR", ""], ir: ["Iran", ""], by: ["Belarus", ""] };
+  const order = ["Claude supported", "Claude unsupported", "us", "ru", "cn", "hk", "ir", "by"];
+  const byG = Object.fromEntries(DATA.lang.map(d => [d.group, d]));
+  const ul = document.getElementById("lang");
+  order.forEach((k, i) => {
+    const d = byG[k]; if (!d) return;
+    const li = el("li", { class: i === 2 ? "sep" : "" }, ul);
+    const nm = el("span", { class: "nm" }, li, NAME[k][0]);
+    if (NAME[k][1]) el("small", {}, nm, NAME[k][1]);
+    const en = d.english_share * 100, zh = d.chinese_share * 100, ot = 100 - en - zh;
+    const bars = el("div", { class: "bars", title: `English ${fmt0.format(en)}% · Chinese ${fmt0.format(zh)}% · other ${fmt0.format(ot)}%` }, li);
+    el("div", { style: `width:${en}%;background:${COL.en}` }, bars);
+    el("div", { style: `width:${zh}%;background:${COL.zh}` }, bars);
+    el("div", { style: `width:${ot}%;background:${COL.ot}` }, bars);
+    el("span", { class: "v" }, li, fmt0.format(100 - en) + "% non-EN");
+  });
+  const lg = document.getElementById("lang-legend");
+  [["English", COL.en], ["Chinese", COL.zh], ["Other", COL.ot]].forEach(([t, c]) => { const s = el("span", {}, lg); el("span", { class: "key sw", style: `background:${c};border-radius:3px` }, s); s.appendChild(document.createTextNode(t)); });
+})();
+
+/* ---------- unsupported share over time ---------- */
+(() => {
+  const host = document.getElementById("share-chart");
+  const S = DATA.share;
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const mlab = s => MON[+s.slice(5, 7) - 1] + " " + s.slice(0, 4);
+  function draw() {
+    host.innerHTML = "";
+    const tip = el("div", { class: "tip", role: "status" }, host);
+    const W = Math.max(260, host.clientWidth), H = 250;
+    const m = { t: 14, r: 12, b: 28, l: 40 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b, n = S.m.length;
+    const X = i => m.l + i / (n - 1) * iw, Y = v => m.t + (1 - v / 0.5) * ih;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, tabindex: 0, role: "img", "aria-label": "Monthly share of WildChat conversations from Claude-unsupported regions, falling from about 41% to 23% then rising to 32%" }, host);
+    const ax = el("g", { class: "ax" }, svg);
+    [0, .1, .2, .3, .4, .5].forEach(v => { el("line", { x1: m.l, x2: m.l + iw, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--axis)" : "var(--grid)" }, ax); el("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, ax, (v * 100) + "%"); });
+    [0, 3, 6, 9, 12].forEach(i => el("text", { x: X(i), y: H - 8, "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle" }, ax, mlab(S.m[i])));
+    const area = "M" + X(0) + " " + Y(0) + S.s.map((v, i) => "L" + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join("") + "L" + X(n - 1) + " " + Y(0) + "Z";
+    el("path", { d: area, fill: COL.uns, "fill-opacity": .14 }, svg);
+    el("path", { d: S.s.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(""), fill: "none", stroke: COL.uns, "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
+    const dots = S.s.map((v, i) => el("circle", { cx: X(i), cy: Y(v), r: 3, fill: COL.uns }, svg));
+    const ring = el("circle", { r: 6, fill: "none", stroke: "#fff", "stroke-width": 2, opacity: 0 }, svg);
+    let cur = null;
+    function show(i) {
+      cur = i; ring.setAttribute("cx", X(i)); ring.setAttribute("cy", Y(S.s[i])); ring.setAttribute("opacity", 1);
+      tip.innerHTML = ""; el("div", { class: "th" }, tip, mlab(S.m[i]));
+      const r = el("div", { class: "row" }, tip); el("i", { style: `background:${COL.uns}` }, r); el("span", {}, r, "Unsupported share"); el("b", {}, r, fmt1.format(S.s[i] * 100) + "%");
+      tip.classList.add("show");
+      const k = svg.getBoundingClientRect().width / W; placeTip(tip, host, X(i) * k, Y(S.s[i]) * k);
+    }
+    function hide() { cur = null; ring.setAttribute("opacity", 0); tip.classList.remove("show"); }
+    svg.addEventListener("pointermove", e => { const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) * (W / r.width); show(Math.max(0, Math.min(n - 1, Math.round((px - m.l) / iw * (n - 1))))); });
+    svg.addEventListener("pointerleave", hide); svg.addEventListener("blur", hide);
+    svg.addEventListener("keydown", e => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; e.preventDefault(); show(Math.max(0, Math.min(n - 1, (cur ?? -1) + (e.key === "ArrowRight" ? 1 : cur === null ? n : -1)))); });
+  }
+  draw(); onResize(draw);
+})();
+
+/* ---------- explorer ---------- */
+(() => {
+  const M = {
+    wc: { label: "WildChat conversations", f: v => fmt0.format(v), keep: c => c.wc > 0 || c.un },
+    wcpm: { label: "WildChat conversations per million", f: v => fmt0.format(v), keep: c => c.wcpm !== null && (c.wc > 0 || c.un) },
+    b26: { label: "Bridge users per million", f: v => fmt1.format(v), keep: c => c.b26 !== null },
+    aui: { label: "Claude usage index", f: v => fmt2.format(v), keep: c => true }
+  };
+  const st = { m: "wc", a: "all", q: "", all: false };
+  const rows = document.getElementById("rows"), more = document.getElementById("more");
+  const cnt = document.getElementById("ex-count"), note = document.getElementById("ex-note");
+  function render() {
+    const met = M[st.m], q = st.q.trim().toLowerCase();
+    let list = C.filter(met.keep).filter(c => st.a === "all" || String(c.un) === st.a);
+    const val = c => c[st.m];
+    list.sort((a, b) => (val(b) ?? -1) - (val(a) ?? -1) || a.n.localeCompare(b.n));
+    const vals = list.map(val).filter(v => v !== null);
+    const max = vals.length ? Math.max(...vals) : 1;
+    const shown = q ? list.filter(c => c.n.toLowerCase().includes(q) || c.c === q) : (st.all ? list : list.slice(0, 15));
+    rows.innerHTML = "";
+    if (!shown.length) el("li", { class: "empty" }, rows, "No matching country.");
+    shown.forEach(c => {
+      const li = el("li", {}, rows);
+      el("span", { class: "rk" }, li, String(list.indexOf(c) + 1));
+      const nm = el("span", { class: "nm" }, li);
+      el("span", {}, nm, c.n);
+      const tg = el("span", { class: "tag", title: c.un ? "Claude not offered" : "Claude offered" }, nm);
+      el("i", { style: `background:${c.un ? COL.uns : COL.sup}` }, tg); tg.appendChild(document.createTextNode(c.un ? "NO CLAUDE" : "CLAUDE"));
+      const tr = el("span", { class: "track" }, li);
+      const v = val(c);
+      if (v === null || v === undefined) {
+        el("span", { class: "val na" }, tr, st.m === "aui" ? (c.un ? "not offered: cannot be counted" : "not published") : "no data");
+      } else {
+        el("span", { class: "bar", style: `width:${Math.max(.4, v / max * 82)}%;background:${c.un ? COL.uns : COL.sup}` }, tr);
+        el("span", { class: "val" }, tr, met.f(v));
+      }
+    });
+    const nv = list.filter(c => val(c) !== null).length;
+    cnt.textContent = `${met.label} · ${list.length} ${st.a === "1" ? "unsupported regions" : st.a === "0" ? "supported countries" : "countries & territories"}`;
+    note.textContent = st.m === "aui" ? `${nv} with a published value` : "";
+    more.style.display = q || list.length <= 15 ? "none" : "";
+    more.textContent = st.all ? "Show top 15" : `Show all ${list.length}`;
+  }
+  function seg(id, key) {
+    document.getElementById(id).addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      st[key] = b.dataset[key];
+      [...e.currentTarget.children].forEach(x => x.setAttribute("aria-pressed", x === b));
+      render();
+    });
+  }
+  seg("metric-seg", "m"); seg("access-seg", "a");
+  document.getElementById("q").addEventListener("input", e => { st.q = e.target.value; render(); });
+  more.addEventListener("click", () => { st.all = !st.all; render(); });
+  render();
+})();
+
+/* ---------- nav highlight + reveal ---------- */
+(() => {
+  const links = [...document.querySelectorAll(".nav-links a")];
+  const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+  const alias = { within: "between", mechanisms: "between", question: null, implications: "explore" };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { const a = map.get(e.target.id) || map.get(alias[e.target.id]); links.forEach(x => x.classList.remove("active")); if (a) a.classList.add("active"); }
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach(n => rv.observe(n));
+})();
+})();
+</script>
+</body>
+</html>
